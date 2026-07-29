@@ -1,0 +1,13 @@
+import { Navbar } from "@/components/shared/navbar";
+import { getCurrentUser } from "@/lib/session";
+
+export default async function PublicLayout({ children }: { children: React.ReactNode }) {
+  const user = await getCurrentUser();
+
+  return (
+    <div className="flex min-h-svh flex-col">
+      <Navbar user={user} />
+      <main className="flex-1">{children}</main>
+    </div>
+  );
+}
