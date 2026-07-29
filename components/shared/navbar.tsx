@@ -18,8 +18,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { logoutAction } from "@/lib/actions/session";
-import { DASHBOARD_PATH_BY_ROLE } from "@/lib/session";
-import type { User } from "@/lib/types";
+import { DASHBOARD_PATH_BY_ROLE, type User } from "@/lib/types";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },

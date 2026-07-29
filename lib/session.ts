@@ -3,6 +3,12 @@ import { cookies } from "next/headers";
 import { apiFetch } from "./api";
 import type { User } from "./types";
 
+// Re-exported for convenience on the server side. Client Components must
+// import DASHBOARD_PATH_BY_ROLE from "@/lib/types" directly instead — this
+// module is guarded by "server-only" and importing anything from it (even a
+// plain constant) pulls that guard into the client bundle and breaks the build.
+export { DASHBOARD_PATH_BY_ROLE } from "./types";
+
 export async function getAccessToken(): Promise<string | null> {
   const cookieStore = await cookies();
   return cookieStore.get("accessToken")?.value ?? null;
@@ -21,9 +27,3 @@ export async function getCurrentUser(): Promise<User | null> {
   if (!result.success) return null;
   return result.data;
 }
-
-export const DASHBOARD_PATH_BY_ROLE: Record<User["role"], string> = {
-  CUSTOMER: "/dashboard/customer",
-  PROVIDER: "/dashboard/provider",
-  ADMIN: "/dashboard/admin",
-};
