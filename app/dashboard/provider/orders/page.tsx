@@ -1,0 +1,25 @@
+import { Suspense } from "react";
+import { OrdersTable } from "./_components/orders-table";
+import { OrdersTableSkeleton } from "./_components/orders-table-skeleton";
+import { OrdersStatusFilter } from "./_components/orders-status-filter";
+
+export default function ProviderOrdersPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | undefined>>;
+}) {
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-semibold">Orders</h1>
+          <p className="text-sm text-muted-foreground">Incoming rental orders for your gear.</p>
+        </div>
+        <OrdersStatusFilter />
+      </div>
+      <Suspense fallback={<OrdersTableSkeleton />}>
+        <OrdersTable searchParams={searchParams} />
+      </Suspense>
+    </div>
+  );
+}
