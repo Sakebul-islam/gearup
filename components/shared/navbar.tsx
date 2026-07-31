@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { logoutAction } from "@/lib/actions/session";
 import { DASHBOARD_PATH_BY_ROLE, type User } from "@/lib/types";
+import { ThemeToggle } from "./theme-toggle";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -46,6 +47,7 @@ export function Navbar({ user }: { user: User | null }) {
         </nav>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           {user ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
