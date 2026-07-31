@@ -66,7 +66,7 @@ export default function HomePage() {
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline">
-                <Link href="/auth/register">Become a Provider</Link>
+                <Link href="/auth/register">Register</Link>
               </Button>
             </div>
           </div>
@@ -111,7 +111,7 @@ export default function HomePage() {
             href="/gear"
             className="hidden shrink-0 items-center gap-1 text-sm font-medium text-primary hover:underline sm:flex"
           >
-            View all gear
+            View All Gear
             <HugeiconsIcon icon={ArrowRight01Icon} size={14} />
           </Link>
         </div>
