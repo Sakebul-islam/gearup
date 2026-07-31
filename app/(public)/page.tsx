@@ -118,9 +118,12 @@ export default function HomePage() {
         <Suspense fallback={<FeaturedGearSkeleton />}>
           <FeaturedGear />
         </Suspense>
-        <div className="mt-8 flex justify-center sm:hidden">
+        <div className="mt-8 flex justify-center">
           <Button asChild variant="outline">
-            <Link href="/gear">View all gear</Link>
+            <Link href="/gear">
+              View All Gear
+              <HugeiconsIcon icon={ArrowRight01Icon} size={16} data-icon="inline-end" />
+            </Link>
           </Button>
         </div>
       </section>
