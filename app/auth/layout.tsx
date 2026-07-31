@@ -1,4 +1,5 @@
 import { Navbar } from "@/components/shared/navbar";
+import { Footer } from "@/components/shared/footer";
 import { getCurrentUser } from "@/lib/session";
 
 export default async function AuthLayout({ children }: { children: React.ReactNode }) {
@@ -8,6 +9,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
     <div className="flex min-h-svh flex-col">
       <Navbar user={user} />
       <main className="flex flex-1 items-center justify-center px-4 py-10">{children}</main>
+      <Footer compact />
     </div>
   );
 }
