@@ -33,6 +33,7 @@ export function GearFiltersForm({ categories }: { categories: Category[] }) {
   const searchParams = useSearchParams();
 
   const [searchTerm, setSearchTerm] = useState(() => searchParams.get("searchTerm") ?? "");
+  const [brand, setBrand] = useState(() => searchParams.get("brand") ?? "");
   const [minPrice, setMinPrice] = useState(() => searchParams.get("minPrice") ?? "");
   const [maxPrice, setMaxPrice] = useState(() => searchParams.get("maxPrice") ?? "");
 
@@ -46,6 +47,7 @@ export function GearFiltersForm({ categories }: { categories: Category[] }) {
   if (syncedKey !== searchParamsKey) {
     setSyncedKey(searchParamsKey);
     setSearchTerm(searchParams.get("searchTerm") ?? "");
+    setBrand(searchParams.get("brand") ?? "");
     setMinPrice(searchParams.get("minPrice") ?? "");
     setMaxPrice(searchParams.get("maxPrice") ?? "");
   }
@@ -65,6 +67,7 @@ export function GearFiltersForm({ categories }: { categories: Category[] }) {
     event.preventDefault();
     navigate({
       searchTerm: searchTerm.trim() || undefined,
+      brand: brand.trim() || undefined,
       minPrice: minPrice || undefined,
       maxPrice: maxPrice || undefined,
     });
@@ -116,6 +119,17 @@ export function GearFiltersForm({ categories }: { categories: Category[] }) {
               className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
             />
           </div>
+        </div>
+
+        <div className="space-y-1">
+          <Label htmlFor="brand">Brand</Label>
+          <Input
+            id="brand"
+            name="brand"
+            placeholder="e.g. Coleman, Trek..."
+            value={brand}
+            onChange={(event) => setBrand(event.target.value)}
+          />
         </div>
 
         <div className="space-y-1">
