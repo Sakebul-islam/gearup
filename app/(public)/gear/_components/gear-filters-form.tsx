@@ -18,6 +18,11 @@ import {
 } from "@/components/ui/select";
 import type { Category } from "@/lib/types";
 
+type GearFiltersFormProps = {
+  categories: Category[];
+  brands: string[];
+};
+
 const SORT_OPTIONS = [
   { value: "createdAt-desc", label: "Newest first" },
   { value: "createdAt-asc", label: "Oldest first" },
@@ -27,13 +32,12 @@ const SORT_OPTIONS = [
   { value: "name-desc", label: "Name: Z to A" },
 ] as const;
 
-export function GearFiltersForm({ categories }: { categories: Category[] }) {
+export function GearFiltersForm({ categories, brands }: GearFiltersFormProps) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
   const [searchTerm, setSearchTerm] = useState(() => searchParams.get("searchTerm") ?? "");
-  const [brand, setBrand] = useState(() => searchParams.get("brand") ?? "");
   const [minPrice, setMinPrice] = useState(() => searchParams.get("minPrice") ?? "");
   const [maxPrice, setMaxPrice] = useState(() => searchParams.get("maxPrice") ?? "");
 
@@ -47,7 +51,6 @@ export function GearFiltersForm({ categories }: { categories: Category[] }) {
   if (syncedKey !== searchParamsKey) {
     setSyncedKey(searchParamsKey);
     setSearchTerm(searchParams.get("searchTerm") ?? "");
-    setBrand(searchParams.get("brand") ?? "");
     setMinPrice(searchParams.get("minPrice") ?? "");
     setMaxPrice(searchParams.get("maxPrice") ?? "");
   }
@@ -67,13 +70,13 @@ export function GearFiltersForm({ categories }: { categories: Category[] }) {
     event.preventDefault();
     navigate({
       searchTerm: searchTerm.trim() || undefined,
-      brand: brand.trim() || undefined,
       minPrice: minPrice || undefined,
       maxPrice: maxPrice || undefined,
     });
   };
 
   const categoryId = searchParams.get("categoryId") ?? "all";
+  const brandValue = searchParams.get("brand") ?? "all";
   const availabilityOnly = searchParams.get("availability") === "true";
   const currentSort = `${searchParams.get("sortBy") ?? "createdAt"}-${searchParams.get("sortOrder") ?? "desc"}`;
 
@@ -122,17 +125,6 @@ export function GearFiltersForm({ categories }: { categories: Category[] }) {
         </div>
 
         <div className="space-y-1">
-          <Label htmlFor="brand">Brand</Label>
-          <Input
-            id="brand"
-            name="brand"
-            placeholder="e.g. Coleman, Trek..."
-            value={brand}
-            onChange={(event) => setBrand(event.target.value)}
-          />
-        </div>
-
-        <div className="space-y-1">
           <Label>Price per day ($)</Label>
           <div className="flex items-center gap-2">
             <Input
@@ -173,12 +165,32 @@ export function GearFiltersForm({ categories }: { categories: Category[] }) {
           <SelectTrigger id="categoryId" className="w-full">
             <SelectValue placeholder="All categories" />
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent className="max-h-64">
             <SelectItem value="all">All categories</SelectItem>
             {categories.map((category) => (
               <SelectItem key={category.id} value={category.id}>
                 {category.name}
                 {category._count ? ` (${category._count.gearItems})` : ""}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+
+      <div className="space-y-1.5">
+        <Label htmlFor="brand">Brand</Label>
+        <Select
+          value={brandValue}
+          onValueChange={(value) => navigate({ brand: value === "all" ? undefined : value })}
+        >
+          <SelectTrigger id="brand" className="w-full">
+            <SelectValue placeholder="All brands" />
+          </SelectTrigger>
+          <SelectContent className="max-h-64">
+            <SelectItem value="all">All brands</SelectItem>
+            {brands.map((brand) => (
+              <SelectItem key={brand} value={brand}>
+                {brand}
               </SelectItem>
             ))}
           </SelectContent>
