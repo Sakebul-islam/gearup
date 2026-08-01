@@ -5,7 +5,7 @@
 
 | | |
 |---|---|
-| **Live Backend API** | https://assignment-gearup-backend.vercel.app |
+| **Live Backend API** | https://gearup-backend-app.vercel.app |
 | **API Integration Map** | [`API_INTEGRATION.md`](./API_INTEGRATION.md) |
 
 ## Admin Credentials
