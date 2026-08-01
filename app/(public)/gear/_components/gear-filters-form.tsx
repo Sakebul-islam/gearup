@@ -165,7 +165,7 @@ export function GearFiltersForm({ categories, brands }: GearFiltersFormProps) {
           <SelectTrigger id="categoryId" className="w-full">
             <SelectValue placeholder="All categories" />
           </SelectTrigger>
-          <SelectContent className="max-h-64">
+          <SelectContent className="max-h-64!">
             <SelectItem value="all">All categories</SelectItem>
             {categories.map((category) => (
               <SelectItem key={category.id} value={category.id}>
@@ -186,7 +186,7 @@ export function GearFiltersForm({ categories, brands }: GearFiltersFormProps) {
           <SelectTrigger id="brand" className="w-full">
             <SelectValue placeholder="All brands" />
           </SelectTrigger>
-          <SelectContent className="max-h-64">
+          <SelectContent className="max-h-64!">
             <SelectItem value="all">All brands</SelectItem>
             {brands.map((brand) => (
               <SelectItem key={brand} value={brand}>
