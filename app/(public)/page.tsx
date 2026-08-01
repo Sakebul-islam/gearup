@@ -4,10 +4,6 @@ import type { Metadata } from "next";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   ArrowRight01Icon,
-  MountainIcon,
-  Bicycle01Icon,
-  SurfboardIcon,
-  Backpack01Icon,
   SecurityCheckIcon,
   CreditCardIcon,
   Store01Icon,
@@ -15,6 +11,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { FeaturedGear } from "./_components/featured-gear";
 import { FeaturedGearSkeleton } from "./_components/featured-gear-skeleton";
+import { HeroShowcase } from "./_components/hero-showcase";
+import { HeroShowcaseSkeleton } from "./_components/hero-showcase-skeleton";
 
 export const metadata: Metadata = {
   title: "GearUp — Rent Sports & Outdoor Gear Instantly",
@@ -37,8 +35,6 @@ const VALUE_PROPS = [
     description: "Sitting idle in the garage? List it as a provider and start earning from it.",
   },
 ];
-
-const DECOR_ICONS = [MountainIcon, Bicycle01Icon, SurfboardIcon, Backpack01Icon];
 
 export default function HomePage() {
   return (
@@ -71,17 +67,9 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="relative mx-auto grid w-full max-w-sm grid-cols-2 gap-4 sm:max-w-md">
-            {DECOR_ICONS.map((icon, index) => (
-              <div
-                key={index}
-                className="flex aspect-square items-center justify-center rounded-3xl bg-primary/10 text-primary"
-                style={{ transform: index % 2 === 0 ? "translateY(-0.5rem)" : "translateY(0.5rem)" }}
-              >
-                <HugeiconsIcon icon={icon} size={48} strokeWidth={1.5} />
-              </div>
-            ))}
-          </div>
+          <Suspense fallback={<HeroShowcaseSkeleton />}>
+            <HeroShowcase />
+          </Suspense>
         </div>
       </section>
 
