@@ -6,12 +6,19 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { PaginationControls } from "@/components/shared/pagination-controls";
 import { formatCurrency } from "@/lib/format";
-import { getProviderGearFromOrders } from "../../_lib/gear";
+import { getMyGear } from "../../_lib/gear";
 import { DeleteGearButton } from "./delete-gear-button";
 
-export async function GearInventory() {
-  const { gear, error } = await getProviderGearFromOrders();
+export async function GearInventory({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | undefined>>;
+}) {
+  const params = await searchParams;
+  const page = params.page ? Number(params.page) : undefined;
+  const { gear, meta, error } = await getMyGear({ page });
 
   if (error) {
     return (
@@ -28,8 +35,7 @@ export async function GearInventory() {
         <div className="space-y-1">
           <p className="font-medium">No gear listed yet</p>
           <p className="max-w-sm text-sm text-muted-foreground">
-            Add your first item to start renting it out. Once it&apos;s ordered at least once,
-            it&apos;ll also show up in this list automatically.
+            Add your first item to start renting it out.
           </p>
         </div>
         <Button asChild size="sm">
@@ -107,6 +113,11 @@ export async function GearInventory() {
           })}
         </TableBody>
       </Table>
+      {meta && (
+        <div className="border-t border-border p-3">
+          <PaginationControls meta={meta} />
+        </div>
+      )}
     </div>
   );
 }

@@ -13,14 +13,13 @@ import { RentalStatusBadge } from "@/components/shared/status-badge";
 import { apiFetch } from "@/lib/api";
 import { getCurrentUser } from "@/lib/session";
 import { formatCurrency, formatDate } from "@/lib/format";
-import type { RentalOrder } from "@/lib/types";
-import { getProviderGearFromOrders } from "../_lib/gear";
+import type { GearItem, RentalOrder } from "@/lib/types";
 
 export async function OverviewContent() {
-  const [user, gearResult, newRequestsRes, readyForPickupRes, activeRentalsRes, recentRes] =
+  const [user, gearRes, newRequestsRes, readyForPickupRes, activeRentalsRes, recentRes] =
     await Promise.all([
       getCurrentUser(),
-      getProviderGearFromOrders(),
+      apiFetch<GearItem[]>("/api/provider/gear?limit=1", { cache: "no-store" }),
       apiFetch<RentalOrder[]>("/api/provider/orders?status=PLACED&limit=1", { cache: "no-store" }),
       apiFetch<RentalOrder[]>("/api/provider/orders?status=PAID&limit=1", { cache: "no-store" }),
       apiFetch<RentalOrder[]>("/api/provider/orders?status=PICKED_UP&limit=1", {
@@ -29,7 +28,7 @@ export async function OverviewContent() {
       apiFetch<RentalOrder[]>("/api/provider/orders?limit=5", { cache: "no-store" }),
     ]);
 
-  const totalGear = gearResult.gear.length;
+  const totalGear = gearRes.success ? (gearRes.meta?.total ?? 0) : null;
   const newRequests = newRequestsRes.success ? (newRequestsRes.meta?.total ?? 0) : null;
   const readyForPickup = readyForPickupRes.success ? (readyForPickupRes.meta?.total ?? 0) : null;
   const activeRentals = activeRentalsRes.success ? (activeRentalsRes.meta?.total ?? 0) : null;
@@ -52,12 +51,8 @@ export async function OverviewContent() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-3xl font-semibold">{totalGear}</p>
-            {gearResult.error ? (
-              <p className="mt-1 text-xs text-destructive">{gearResult.error}</p>
-            ) : (
-              <p className="mt-1 text-xs text-muted-foreground">Items with order history</p>
-            )}
+            <p className="text-3xl font-semibold">{totalGear ?? "—"}</p>
+            <p className="mt-1 text-xs text-muted-foreground">Active listings</p>
           </CardContent>
         </Card>
 
