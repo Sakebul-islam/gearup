@@ -17,6 +17,7 @@ export async function GearGrid({
   const qsEntries = Object.entries({
     searchTerm: params.searchTerm,
     categoryId: params.categoryId,
+    providerId: params.providerId,
     brand: params.brand,
     minPrice: params.minPrice,
     maxPrice: params.maxPrice,

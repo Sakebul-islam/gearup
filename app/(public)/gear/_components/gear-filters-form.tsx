@@ -17,10 +17,12 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import type { Category } from "@/lib/types";
+import type { ProviderOption } from "./gear-filters";
 
 type GearFiltersFormProps = {
   categories: Category[];
   brands: string[];
+  providers: ProviderOption[];
 };
 
 const SORT_OPTIONS = [
@@ -32,7 +34,7 @@ const SORT_OPTIONS = [
   { value: "name-desc", label: "Name: Z to A" },
 ] as const;
 
-export function GearFiltersForm({ categories, brands }: GearFiltersFormProps) {
+export function GearFiltersForm({ categories, brands, providers }: GearFiltersFormProps) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -77,6 +79,7 @@ export function GearFiltersForm({ categories, brands }: GearFiltersFormProps) {
 
   const categoryId = searchParams.get("categoryId") ?? "all";
   const brandValue = searchParams.get("brand") ?? "all";
+  const providerValue = searchParams.get("providerId") ?? "all";
   const availabilityOnly = searchParams.get("availability") === "true";
   const currentSort = `${searchParams.get("sortBy") ?? "createdAt"}-${searchParams.get("sortOrder") ?? "desc"}`;
 
@@ -191,6 +194,26 @@ export function GearFiltersForm({ categories, brands }: GearFiltersFormProps) {
             {brands.map((brand) => (
               <SelectItem key={brand} value={brand}>
                 {brand}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+
+      <div className="space-y-1.5">
+        <Label htmlFor="providerId">Provider</Label>
+        <Select
+          value={providerValue}
+          onValueChange={(value) => navigate({ providerId: value === "all" ? undefined : value })}
+        >
+          <SelectTrigger id="providerId" className="w-full">
+            <SelectValue placeholder="All providers" />
+          </SelectTrigger>
+          <SelectContent className="max-h-64!">
+            <SelectItem value="all">All providers</SelectItem>
+            {providers.map((provider) => (
+              <SelectItem key={provider.id} value={provider.id}>
+                {provider.name}
               </SelectItem>
             ))}
           </SelectContent>
