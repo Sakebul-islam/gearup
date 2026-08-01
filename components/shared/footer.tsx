@@ -10,6 +10,11 @@ const ACCOUNT_LINKS = [
   { label: "Register", href: "/auth/register" },
 ];
 
+const LEGAL_LINKS = [
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms of Service", href: "/terms" },
+];
+
 export function Footer({ compact = false }: { compact?: boolean }) {
   const year = new Date().getFullYear();
 
@@ -70,10 +75,22 @@ export function Footer({ compact = false }: { compact?: boolean }) {
           </div>
         </div>
 
-        <div className="mt-8 border-t border-border pt-6">
+        <div className="mt-8 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-muted-foreground">
             &copy; {year} GearUp. All rights reserved.
           </p>
+          <ul className="flex gap-4">
+            {LEGAL_LINKS.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="text-xs text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>
