@@ -76,7 +76,9 @@ export const DateRangePicker = ({
             selected={range}
             onSelect={(next) => {
               onChange(next);
-              if (next?.from && next?.to) setOpen(false);
+              if (next?.from && next?.to && next.to.getTime() > next.from.getTime()) {
+                setOpen(false);
+              }
             }}
             numberOfMonths={1}
             disabled={[{ before: startOfToday() }, isOverbooked]}

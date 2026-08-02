@@ -1,6 +1,7 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { PackageIcon } from "@hugeicons/core-free-icons";
 import { apiFetch } from "@/lib/api";
+import { CACHE_TAGS } from "@/lib/cache-tags";
 import type { GearItem } from "@/lib/types";
 import { PaginationControls } from "@/components/shared/pagination-controls";
 import { GearCard } from "./gear-card";
@@ -31,7 +32,7 @@ export const GearGrid = async ({
   const qs = new URLSearchParams(qsEntries).toString();
 
   const result = await apiFetch<GearItem[]>(`/api/gear?${qs}`, {
-    next: { revalidate: 60 },
+    next: { revalidate: 60, tags: [CACHE_TAGS.gear] },
   });
 
   if (!result.success) {

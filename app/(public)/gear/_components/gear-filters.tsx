@@ -1,4 +1,5 @@
 import { apiFetch } from "@/lib/api";
+import { CACHE_TAGS } from "@/lib/cache-tags";
 import type { Category, GearItem } from "@/lib/types";
 import { GearFiltersForm } from "./gear-filters-form";
 
@@ -9,7 +10,7 @@ const getBrandsAndProviders = async (): Promise<{
   providers: ProviderOption[];
 }> => {
   const result = await apiFetch<GearItem[]>("/api/gear?limit=100&sortBy=createdAt&sortOrder=desc", {
-    next: { revalidate: 60 },
+    next: { revalidate: 60, tags: [CACHE_TAGS.gear] },
   });
   if (!result.success) return { brands: [], providers: [] };
 

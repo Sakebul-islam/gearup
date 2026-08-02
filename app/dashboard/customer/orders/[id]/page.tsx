@@ -15,6 +15,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { AutoRefresh } from "@/components/shared/auto-refresh";
 import { RentalStatusBadge, PaymentStatusBadge } from "@/components/shared/status-badge";
 import { apiFetch } from "@/lib/api";
 import type { RentalOrder } from "@/lib/types";
@@ -74,6 +75,7 @@ const OrderDetailPage = async ({
 
   return (
     <div className="space-y-6">
+      <AutoRefresh />
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold">Order #{order.id.slice(0, 8)}</h1>

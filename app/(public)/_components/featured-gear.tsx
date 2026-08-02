@@ -1,11 +1,12 @@
 import { apiFetch } from "@/lib/api";
+import { CACHE_TAGS } from "@/lib/cache-tags";
 import type { GearItem } from "@/lib/types";
 import { GearCard } from "@/app/(public)/gear/_components/gear-card";
 
 export const FeaturedGear = async () => {
   const result = await apiFetch<GearItem[]>(
     "/api/gear?limit=6&sortBy=createdAt&sortOrder=desc",
-    { next: { revalidate: 60 } },
+    { next: { revalidate: 60, tags: [CACHE_TAGS.gear] } },
   );
 
   if (!result.success) {

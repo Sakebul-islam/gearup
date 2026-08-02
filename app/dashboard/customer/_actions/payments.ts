@@ -21,6 +21,7 @@ export const createPaymentAction = async (rentalOrderId: string, _prevState: Act
   redirect(result.data.checkoutUrl);
 };
 
+/** Safe to call from RSC pages — must not revalidatePath/updateTag during render. */
 export const confirmPaymentAction = async (sessionId: string): Promise<ApiResponse<Payment>> => {
   return apiFetch<Payment>("/api/payments/confirm", {
     method: "POST",

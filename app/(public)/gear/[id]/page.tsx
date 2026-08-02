@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { apiFetch } from "@/lib/api";
+import { CACHE_TAGS } from "@/lib/cache-tags";
 import { getCurrentUser } from "@/lib/session";
 import { formatCurrency } from "@/lib/format";
 import type { BookedRange, GearItem, Review } from "@/lib/types";
@@ -17,7 +18,9 @@ type GearDetail = GearItem & {
 };
 
 const getGear = async (id: string) => {
-  return apiFetch<GearDetail>(`/api/gear/${id}`, { next: { revalidate: 60 } });
+  return apiFetch<GearDetail>(`/api/gear/${id}`, {
+    next: { revalidate: 60, tags: [CACHE_TAGS.gear, CACHE_TAGS.rentals] },
+  });
 };
 
 export const generateMetadata = async ({

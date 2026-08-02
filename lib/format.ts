@@ -25,7 +25,7 @@ export const formatDate = (value: string | Date): string => {
 
 export const calculateRentalDays = (startDate: Date, endDate: Date): number => {
   const diffMs = endDate.getTime() - startDate.getTime();
-  return Math.max(1, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
+  return Math.max(0, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
 };
 
 export const toDateInputValue = (date: Date): string => {

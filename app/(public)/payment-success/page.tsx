@@ -4,8 +4,21 @@ import { CheckmarkCircle02Icon, AlertCircleIcon } from "@hugeicons/core-free-ico
 import { Button } from "@/components/ui/button";
 import { confirmPaymentAction } from "@/app/dashboard/customer/_actions/payments";
 import { formatCurrency } from "@/app/dashboard/customer/_lib/format";
+import { getAccessToken } from "@/lib/session";
 
-const ErrorState = ({ message }: { message: string }) => {
+const ErrorState = ({
+  message,
+  sessionId,
+  isLoggedIn,
+}: {
+  message: string;
+  sessionId?: string;
+  isLoggedIn: boolean;
+}) => {
+  const loginHref = sessionId
+    ? `/auth/login?redirectTo=${encodeURIComponent(`/payment-success?session_id=${sessionId}`)}`
+    : "/auth/login";
+
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center gap-4 px-4 text-center">
       <div className="flex size-16 items-center justify-center rounded-full bg-destructive/10 text-destructive">
@@ -16,11 +29,19 @@ const ErrorState = ({ message }: { message: string }) => {
         <p className="text-sm text-muted-foreground">{message}</p>
       </div>
       <div className="flex flex-wrap justify-center gap-3">
-        <Button asChild>
-          <Link href="/dashboard/customer/orders">View my orders</Link>
-        </Button>
+        {!isLoggedIn ? (
+          <Button asChild>
+            <Link href={loginHref}>Log in to continue</Link>
+          </Button>
+        ) : (
+          <Button asChild>
+            <Link href="/dashboard/customer/orders">View my orders</Link>
+          </Button>
+        )}
         <Button asChild variant="outline">
-          <Link href="/dashboard/customer">Go to dashboard</Link>
+          <Link href={isLoggedIn ? "/dashboard/customer" : "/"}>
+            {isLoggedIn ? "Go to dashboard" : "Go home"}
+          </Link>
         </Button>
       </div>
     </div>
@@ -33,20 +54,28 @@ const PaymentSuccessPage = async ({
   searchParams: Promise<{ session_id?: string }>;
 }) => {
   const { session_id: sessionId } = await searchParams;
+  const token = await getAccessToken();
+  const isLoggedIn = Boolean(token);
 
   if (!sessionId) {
     return (
-      <ErrorState message="No payment session was found on this link. If you completed a checkout, check your orders — it may already be confirmed." />
+      <ErrorState
+        isLoggedIn={isLoggedIn}
+        message="No payment session was found on this link. If you completed a checkout, check your orders — it may already be confirmed."
+      />
     );
   }
 
   const result = await confirmPaymentAction(sessionId);
 
   if (!result.success) {
-    return <ErrorState message={result.message} />;
+    return <ErrorState isLoggedIn={isLoggedIn} sessionId={sessionId} message={result.message} />;
   }
 
   const payment = result.data;
+  const orderHref = isLoggedIn
+    ? `/dashboard/customer/orders/${payment.rentalOrderId}`
+    : `/auth/login?redirectTo=${encodeURIComponent(`/dashboard/customer/orders/${payment.rentalOrderId}`)}`;
 
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center gap-4 px-4 text-center">
@@ -62,10 +91,12 @@ const PaymentSuccessPage = async ({
       </div>
       <div className="flex flex-wrap justify-center gap-3">
         <Button asChild>
-          <Link href={`/dashboard/customer/orders/${payment.rentalOrderId}`}>View order</Link>
+          <Link href={orderHref}>{isLoggedIn ? "View order" : "Log in to view order"}</Link>
         </Button>
         <Button asChild variant="outline">
-          <Link href="/dashboard/customer">Go to dashboard</Link>
+          <Link href={isLoggedIn ? "/dashboard/customer" : "/"}>
+            {isLoggedIn ? "Go to dashboard" : "Go home"}
+          </Link>
         </Button>
       </div>
     </div>

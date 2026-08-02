@@ -1,7 +1,8 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { apiFetch } from "@/lib/api";
+import { CACHE_TAGS } from "@/lib/cache-tags";
 import { createValidator, validationErrorResponse } from "@/lib/validation";
 import type { ActionState } from "@/lib/types";
 
@@ -17,6 +18,7 @@ export const createReviewAction = async (gearItemId: string, rentalOrderId: stri
   });
   if (result.success) {
     revalidatePath(`/dashboard/customer/orders/${rentalOrderId}`);
+    updateTag(CACHE_TAGS.gear);
   }
   return result;
 };

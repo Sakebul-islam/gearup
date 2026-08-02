@@ -5,9 +5,8 @@ server-side only (Server Components and Server Actions via `lib/api.ts`'s `apiFe
 browser never talks to the backend directly, so the backend's CORS config never needed to change
 for this frontend to work.
 
-Backend: [`gearup-backend`](https://github.com/Sakebul-islam/gearup-backend) (Express + Prisma +
-Stripe), live at `https://gearup-backend-app.vercel.app`. Base URL configured via `BACKEND_API_URL`
-in `.env.local`.
+Backend: Express + Prisma + Stripe, live at `https://gearup-backend-app.vercel.app`. Base URL
+configured via `BACKEND_API_URL` in `.env.local`.
 
 ## Auth
 
@@ -76,7 +75,7 @@ exactly those paths.
 |---|---|
 | `GET /api/admin/users` | `app/dashboard/admin/_components/stat-card.tsx` (`/dashboard/admin`, counts); `app/dashboard/admin/users/_components/users-table.tsx` (`/dashboard/admin/users`, search/filter/pagination) |
 | `PATCH /api/admin/users/:id` | `app/dashboard/admin/_actions/users.ts` → `updateUserStatusAction`, called from the Suspend/Activate button on `/dashboard/admin/users` |
-| `GET /api/admin/gear` | `app/dashboard/admin/_components/stat-card.tsx` (`/dashboard/admin`, counts); `app/dashboard/admin/gear/_components/gear-table.tsx` (`/dashboard/admin/gear`, read-only) |
+| `GET /api/admin/gear` | `app/dashboard/admin/_components/stat-card.tsx` (`/dashboard/admin`, counts); `app/dashboard/admin/gear/_components/gear-table.tsx` (`/dashboard/admin/gear`, read-only, search/category/availability filters) |
 | `GET /api/admin/rentals` | `app/dashboard/admin/_components/stat-card.tsx` (`/dashboard/admin`, counts); `app/dashboard/admin/rentals/_components/rentals-table.tsx` (`/dashboard/admin/rentals`, read-only, status filter) |
 
 ## Error handling

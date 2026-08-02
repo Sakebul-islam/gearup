@@ -1,8 +1,9 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { apiFetch } from "@/lib/api";
+import { CACHE_TAGS } from "@/lib/cache-tags";
 import { validationErrorResponse } from "@/lib/validation";
 import type { ActionState } from "@/lib/types";
 import { parseGearForm } from "../_lib/gear-validation";
@@ -19,6 +20,7 @@ export const createGearAction = async (_prevState: ActionState, formData: FormDa
   if (result.success) {
     revalidatePath("/dashboard/provider/gear");
     revalidatePath("/dashboard/provider");
+    revalidateTag(CACHE_TAGS.gear, "max");
     redirect("/dashboard/provider/gear");
   }
   return result;
@@ -36,6 +38,7 @@ export const updateGearAction = async (gearId: string, _prevState: ActionState, 
   if (result.success) {
     revalidatePath("/dashboard/provider/gear");
     revalidatePath(`/dashboard/provider/gear/${gearId}/edit`);
+    revalidateTag(CACHE_TAGS.gear, "max");
     redirect("/dashboard/provider/gear");
   }
   return result;
@@ -49,6 +52,7 @@ export const deleteGearAction = async (gearId: string): Promise<ActionState> => 
   if (result.success) {
     revalidatePath("/dashboard/provider/gear");
     revalidatePath("/dashboard/provider");
+    revalidateTag(CACHE_TAGS.gear, "max");
   }
   return result;
 };

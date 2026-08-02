@@ -1,8 +1,9 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { apiFetch } from "@/lib/api";
+import { CACHE_TAGS } from "@/lib/cache-tags";
 import { createValidator, validationErrorResponse } from "@/lib/validation";
 import type { ActionState, RentalOrder } from "@/lib/types";
 
@@ -27,5 +28,8 @@ export const createRentalAction = async (gearItemId: string, _prevState: ActionS
   if (!result.success) return result;
 
   revalidatePath(`/gear/${gearItemId}`);
+  revalidatePath("/dashboard/provider/orders");
+  revalidatePath("/dashboard/provider");
+  updateTag(CACHE_TAGS.rentals);
   redirect(`/dashboard/customer/orders/${result.data.id}`);
 };

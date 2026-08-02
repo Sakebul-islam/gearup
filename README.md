@@ -2,8 +2,7 @@
 
 **"Rent Sports & Outdoor Gear Instantly"** — Next.js frontend for the GearUp rental marketplace
 (Assignment 5). Consumes the live API at
-[gearup-backend-app.vercel.app](https://gearup-backend-app.vercel.app)
-([source](https://github.com/Sakebul-islam/gearup-backend)).
+[gearup-backend-app.vercel.app](https://gearup-backend-app.vercel.app).
 
 | | |
 |---|---|
@@ -40,9 +39,8 @@ cp .env.example .env.local   # already points at the live backend by default
 npm run dev
 ```
 
-Open http://localhost:3000. To run against a local backend instead, clone
-[`gearup-backend`](https://github.com/Sakebul-islam/gearup-backend), run it locally
-(`npm run dev`, default port 5000), and edit `BACKEND_API_URL` in `.env.local` to
+Open http://localhost:3000. To run against a local backend instead, run the backend API
+locally (`npm run dev`, default port 5000), and edit `BACKEND_API_URL` in `.env.local` to
 `http://localhost:5000`.
 
 ```bash

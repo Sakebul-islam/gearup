@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { AutoRefresh } from "@/components/shared/auto-refresh";
 import { apiFetch } from "@/lib/api";
 import type { RentalOrder } from "@/lib/types";
 import { formatCurrency, formatDate } from "../../../_lib/format";
@@ -28,6 +29,7 @@ const PayOrderPage = async ({
 
   return (
     <div className="mx-auto max-w-lg space-y-6">
+      <AutoRefresh />
       <div>
         <h1 className="text-2xl font-semibold">Pay for Order</h1>
         <p className="text-sm text-muted-foreground">Order #{order.id.slice(0, 8)}</p>
