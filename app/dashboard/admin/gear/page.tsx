@@ -1,4 +1,6 @@
 import { Suspense } from "react";
+import { GearFilters } from "./_components/gear-filters";
+import { GearFiltersSkeleton } from "./_components/gear-filters-skeleton";
 import { GearTable } from "./_components/gear-table";
 import { GearTableSkeleton } from "./_components/gear-table-skeleton";
 
@@ -15,6 +17,10 @@ const AdminGearPage = ({
           All gear listed on the platform, across every provider.
         </p>
       </div>
+
+      <Suspense fallback={<GearFiltersSkeleton />}>
+        <GearFilters />
+      </Suspense>
 
       <Suspense fallback={<GearTableSkeleton />}>
         <GearTable searchParams={searchParams} />

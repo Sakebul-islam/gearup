@@ -22,6 +22,9 @@ export const GearTable = async ({
   const query = new URLSearchParams();
   query.set("page", String(page));
   query.set("limit", String(PAGE_SIZE));
+  if (params.searchTerm) query.set("searchTerm", params.searchTerm);
+  if (params.categoryId) query.set("categoryId", params.categoryId);
+  if (params.availability) query.set("availability", params.availability);
 
   const result = await apiFetch<GearItem[]>(`/api/admin/gear?${query.toString()}`, {
     cache: "no-store",
@@ -44,9 +47,11 @@ export const GearTable = async ({
       <div className="flex flex-col items-center gap-3 rounded-lg border border-dashed border-border py-16 text-center">
         <HugeiconsIcon icon={Package01Icon} size={28} className="text-muted-foreground" />
         <div className="space-y-1">
-          <p className="font-medium">No gear listed yet</p>
+          <p className="font-medium">No gear found</p>
           <p className="text-sm text-muted-foreground">
-            Gear listed by providers will show up here.
+            {params.searchTerm || params.categoryId || params.availability
+              ? "Try adjusting your search or filters."
+              : "Gear listed by providers will show up here."}
           </p>
         </div>
       </div>
