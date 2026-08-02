@@ -52,6 +52,12 @@ export function GearForm({
   const [imageFailed, setImageFailed] = useState(false);
   const showPreview = looksLikeImageUrl(imageUrl) && !imageFailed;
 
+  const [imagesText, setImagesText] = useState((gear?.images ?? []).join("\n"));
+  const galleryPreview = imagesText
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(looksLikeImageUrl);
+
   return (
     // All validation feedback flows through the server action + FormFieldError
     // (mirroring the backend's own rules), so native browser validation
@@ -191,6 +197,32 @@ export function GearForm({
             </div>
           )}
         </div>
+      </div>
+
+      <div className="space-y-1.5">
+        <Label htmlFor="images">Gallery images (optional)</Label>
+        <Textarea
+          id="images"
+          name="images"
+          rows={3}
+          value={imagesText}
+          onChange={(event) => setImagesText(event.target.value)}
+          placeholder={"One image URL per line, up to 8\nhttps://example.com/photo-2.jpg\nhttps://example.com/photo-3.jpg"}
+          aria-invalid={!!fieldError(issues, "images")}
+        />
+        <FormFieldError message={fieldError(issues, "images")} />
+        {galleryPreview.length > 0 && (
+          <div className="mt-2 flex flex-wrap gap-2">
+            {galleryPreview.map((src, index) => (
+              <div
+                key={`${src}-${index}`}
+                className="relative size-16 shrink-0 overflow-hidden rounded-md border border-border bg-muted"
+              >
+                <Image src={src} alt="" fill sizes="64px" className="object-cover" />
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       <Button type="submit" disabled={pending} className="w-full sm:w-auto">

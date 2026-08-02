@@ -5,12 +5,16 @@ import { Separator } from "@/components/ui/separator";
 import { apiFetch } from "@/lib/api";
 import { getCurrentUser } from "@/lib/session";
 import { formatCurrency } from "@/lib/format";
-import type { GearItem, Review } from "@/lib/types";
+import type { BookedRange, GearItem, Review } from "@/lib/types";
 import { GearHeroImage } from "./_components/gear-hero-image";
 import { ReviewList } from "./_components/review-list";
 import { RentNowSection } from "./_components/rent-now-section";
 
-type GearDetail = GearItem & { reviews: Review[]; averageRating: number };
+type GearDetail = GearItem & {
+  reviews: Review[];
+  averageRating: number;
+  bookedRanges: BookedRange[];
+};
 
 async function getGear(id: string) {
   return apiFetch<GearDetail>(`/api/gear/${id}`, { next: { revalidate: 60 } });
@@ -49,7 +53,7 @@ export default async function GearDetailPage({
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
-        <GearHeroImage imageUrl={gear.imageUrl} name={gear.name} />
+        <GearHeroImage imageUrl={gear.imageUrl} images={gear.images} name={gear.name} />
 
         <div className="space-y-6">
           <div className="space-y-2">

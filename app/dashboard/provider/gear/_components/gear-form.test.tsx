@@ -148,6 +148,7 @@ describe("GearForm (edit mode)", () => {
     stock: 3,
     isAvailable: true,
     imageUrl: null,
+    images: [],
     categoryId: categories[0]!.id,
     providerId: "provider-1",
     createdAt: "2024-01-01T00:00:00.000Z",

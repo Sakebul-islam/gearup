@@ -35,6 +35,8 @@ export type Category = {
 
 export type GearItemProvider = Pick<User, "id" | "name" | "email">;
 
+export type BookedRange = { startDate: string; endDate: string; quantity: number };
+
 export type GearItem = {
   id: string;
   name: string;
@@ -44,6 +46,7 @@ export type GearItem = {
   stock: number;
   isAvailable: boolean;
   imageUrl: string | null;
+  images: string[];
   categoryId: string;
   providerId: string;
   createdAt: string;
