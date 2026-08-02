@@ -31,7 +31,6 @@
 | Auth | JWT access token in an httpOnly cookie, set by a Server Action; route protection via `proxy.ts` (Next.js 16's rename of `middleware.ts`) |
 | Validation | Hand-written, dependency-free (`lib/validation.ts`) — mirrors the backend's own validator rule-for-rule; no zod |
 | Payments | Real Stripe Checkout (test mode), via the backend's `/api/payments/*` endpoints |
-| Testing | Vitest + React Testing Library |
 
 ## Getting Started
 
@@ -49,7 +48,6 @@ Open http://localhost:3000. To run against a local backend instead, clone
 ```bash
 npm run typecheck   # tsc --noEmit
 npm run lint         # eslint
-npm run test          # vitest run
 npm run build        # production build
 ```
 
