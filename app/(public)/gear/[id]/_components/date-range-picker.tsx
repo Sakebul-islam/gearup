@@ -65,8 +65,8 @@ export function DateRangePicker({
   const label = range?.from
     ? range.to
       ? `${formatLabel(range.from)} – ${formatLabel(range.to)}`
-      : `${formatLabel(range.from)} – Select end date`
-    : "Select a date range";
+      : `${formatLabel(range.from)} – Select return date`
+    : "Select pick-up & return dates";
 
   return (
     <div>

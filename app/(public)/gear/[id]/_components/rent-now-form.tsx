@@ -86,7 +86,7 @@ export function RentNowForm({
       </div>
 
       <div className="space-y-1">
-        <Label>Rental dates</Label>
+        <Label>Pick-up &amp; return dates</Label>
         <DateRangePicker
           range={range}
           onChange={setRange}
@@ -94,6 +94,9 @@ export function RentNowForm({
           stock={stock}
           quantity={quantity}
         />
+        <p className="text-xs text-muted-foreground">
+          The second date is when you&apos;ll return the gear — that day itself isn&apos;t billed.
+        </p>
         <FormFieldError
           message={fieldError(issues, "startDate") ?? fieldError(issues, "endDate")}
         />
