@@ -2,9 +2,17 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { RentNowForm } from "./rent-now-form";
-import type { GearItem, User } from "@/lib/types";
+import type { BookedRange, GearItem, User } from "@/lib/types";
 
-export function RentNowSection({ gear, user }: { gear: GearItem; user: User | null }) {
+type GearWithAvailability = GearItem & { bookedRanges: BookedRange[] };
+
+export function RentNowSection({
+  gear,
+  user,
+}: {
+  gear: GearWithAvailability;
+  user: User | null;
+}) {
   const inStock = gear.isAvailable && gear.stock > 0;
 
   if (!inStock) {
@@ -42,5 +50,12 @@ export function RentNowSection({ gear, user }: { gear: GearItem; user: User | nu
     );
   }
 
-  return <RentNowForm gearId={gear.id} pricePerDay={gear.pricePerDay} stock={gear.stock} />;
+  return (
+    <RentNowForm
+      gearId={gear.id}
+      pricePerDay={gear.pricePerDay}
+      stock={gear.stock}
+      bookedRanges={gear.bookedRanges}
+    />
+  );
 }

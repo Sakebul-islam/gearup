@@ -10,16 +10,18 @@ import { useActionToast } from "@/lib/hooks/use-action-toast";
 import { formatCurrency, calculateRentalDays } from "@/lib/format";
 import { createRentalAction } from "@/app/(public)/gear/_actions/rentals";
 import { DateRangePicker } from "./date-range-picker";
-import type { ActionState } from "@/lib/types";
+import type { ActionState, BookedRange } from "@/lib/types";
 
 export function RentNowForm({
   gearId,
   pricePerDay,
   stock,
+  bookedRanges,
 }: {
   gearId: string;
   pricePerDay: number;
   stock: number;
+  bookedRanges: BookedRange[];
 }) {
   const [state, formAction, pending] = useActionState<ActionState, FormData>(
     createRentalAction.bind(null, gearId),
@@ -58,7 +60,13 @@ export function RentNowForm({
 
       <div className="space-y-1">
         <Label>Rental dates</Label>
-        <DateRangePicker range={range} onChange={setRange} />
+        <DateRangePicker
+          range={range}
+          onChange={setRange}
+          bookedRanges={bookedRanges}
+          stock={stock}
+          quantity={quantity}
+        />
         <FormFieldError
           message={fieldError(issues, "startDate") ?? fieldError(issues, "endDate")}
         />

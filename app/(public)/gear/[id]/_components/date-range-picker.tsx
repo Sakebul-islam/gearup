@@ -9,11 +9,30 @@ import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { toDateInputValue } from "@/lib/format";
+import type { BookedRange } from "@/lib/types";
 
 function startOfToday(): Date {
   const date = new Date();
   date.setHours(0, 0, 0, 0);
   return date;
+}
+
+/**
+ * A day is unavailable for the currently-requested quantity if the units
+ * already booked across that day (from active, non-cancelled orders) plus
+ * what this customer is asking for would exceed total stock. Booking ranges
+ * are half-open — [startDate, endDate) — matching how the backend computes
+ * rental days (the return day itself isn't an occupied day).
+ */
+function makeIsOverbooked(bookedRanges: BookedRange[], stock: number, quantity: number) {
+  return (date: Date) => {
+    const bookedOnDay = bookedRanges.reduce((sum, range) => {
+      const start = new Date(range.startDate);
+      const end = new Date(range.endDate);
+      return date >= start && date < end ? sum + range.quantity : sum;
+    }, 0);
+    return bookedOnDay + quantity > stock;
+  };
 }
 
 function formatLabel(date: Date): string {
@@ -30,11 +49,18 @@ function formatLabel(date: Date): string {
 export function DateRangePicker({
   range,
   onChange,
+  bookedRanges,
+  stock,
+  quantity,
 }: {
   range: DateRange | undefined;
   onChange: (range: DateRange | undefined) => void;
+  bookedRanges: BookedRange[];
+  stock: number;
+  quantity: number;
 }) {
   const [open, setOpen] = useState(false);
+  const isOverbooked = makeIsOverbooked(bookedRanges, stock, quantity);
 
   const label = range?.from
     ? range.to
@@ -67,7 +93,7 @@ export function DateRangePicker({
               if (next?.from && next?.to) setOpen(false);
             }}
             numberOfMonths={1}
-            disabled={{ before: startOfToday() }}
+            disabled={[{ before: startOfToday() }, isOverbooked]}
             defaultMonth={range?.from ?? startOfToday()}
           />
         </PopoverContent>
