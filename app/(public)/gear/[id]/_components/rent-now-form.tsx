@@ -2,6 +2,8 @@
 
 import { useActionState, useState } from "react";
 import type { DateRange } from "react-day-picker";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { PlusSignIcon, MinusSignIcon } from "@hugeicons/core-free-icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -33,6 +35,9 @@ export function RentNowForm({
   const [quantity, setQuantity] = useState(1);
   const [range, setRange] = useState<DateRange | undefined>(undefined);
 
+  const clampQuantity = (next: number) =>
+    Number.isFinite(next) ? Math.min(Math.max(next, 1), stock) : 1;
+
   const days = range?.from && range?.to ? calculateRentalDays(range.from, range.to) : 0;
   const total = pricePerDay * quantity * days;
 
@@ -42,19 +47,41 @@ export function RentNowForm({
 
       <div className="space-y-1">
         <Label htmlFor="quantity">Quantity</Label>
-        <Input
-          id="quantity"
-          name="quantity"
-          type="number"
-          min={1}
-          max={stock}
-          step={1}
-          value={quantity}
-          onChange={(event) => {
-            const next = Number(event.target.value);
-            setQuantity(Number.isFinite(next) && next >= 1 ? Math.min(next, stock) : 1);
-          }}
-        />
+        <div className="flex items-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="icon-sm"
+            disabled={quantity <= 1}
+            onClick={() => setQuantity((current) => clampQuantity(current - 1))}
+            aria-label="Decrease quantity"
+          >
+            <HugeiconsIcon icon={MinusSignIcon} size={14} />
+          </Button>
+          <Input
+            id="quantity"
+            name="quantity"
+            type="number"
+            inputMode="numeric"
+            min={1}
+            max={stock}
+            step={1}
+            value={quantity}
+            onChange={(event) => setQuantity(clampQuantity(Number(event.target.value)))}
+            className="w-16 text-center"
+          />
+          <Button
+            type="button"
+            variant="outline"
+            size="icon-sm"
+            disabled={quantity >= stock}
+            onClick={() => setQuantity((current) => clampQuantity(current + 1))}
+            aria-label="Increase quantity"
+          >
+            <HugeiconsIcon icon={PlusSignIcon} size={14} />
+          </Button>
+          <span className="text-xs text-muted-foreground">{stock} in stock</span>
+        </div>
         <FormFieldError message={fieldError(issues, "quantity")} />
       </div>
 
