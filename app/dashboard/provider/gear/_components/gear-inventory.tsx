@@ -11,11 +11,11 @@ import { formatCurrency } from "@/lib/format";
 import { getMyGear } from "../../_lib/gear";
 import { DeleteGearButton } from "./delete-gear-button";
 
-export async function GearInventory({
+export const GearInventory = async ({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | undefined>>;
-}) {
+}) => {
   const params = await searchParams;
   const page = params.page ? Number(params.page) : undefined;
   const { gear, meta, error } = await getMyGear({ page });
@@ -120,4 +120,4 @@ export async function GearInventory({
       )}
     </div>
   );
-}
+};

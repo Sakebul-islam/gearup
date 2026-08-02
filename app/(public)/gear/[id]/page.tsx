@@ -16,15 +16,15 @@ type GearDetail = GearItem & {
   bookedRanges: BookedRange[];
 };
 
-async function getGear(id: string) {
+const getGear = async (id: string) => {
   return apiFetch<GearDetail>(`/api/gear/${id}`, { next: { revalidate: 60 } });
-}
+};
 
-export async function generateMetadata({
+export const generateMetadata = async ({
   params,
 }: {
   params: Promise<{ id: string }>;
-}): Promise<Metadata> {
+}): Promise<Metadata> => {
   const { id } = await params;
   const result = await getGear(id);
   if (!result.success) return { title: "Gear not found — GearUp" };
@@ -32,13 +32,13 @@ export async function generateMetadata({
     title: `${result.data.name} — GearUp`,
     description: result.data.description,
   };
-}
+};
 
-export default async function GearDetailPage({
+const GearDetailPage = async ({
   params,
 }: {
   params: Promise<{ id: string }>;
-}) {
+}) => {
   const { id } = await params;
 
   const [result, user] = await Promise.all([getGear(id), getCurrentUser()]);
@@ -112,4 +112,6 @@ export default async function GearDetailPage({
       </section>
     </div>
   );
-}
+};
+
+export default GearDetailPage;

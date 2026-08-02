@@ -7,7 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { formatCurrency } from "@/lib/format";
 import type { GearItem } from "@/lib/types";
 
-export function GearCard({ gear }: { gear: GearItem }) {
+export const GearCard = ({ gear }: { gear: GearItem }) => {
   const inStock = gear.isAvailable && gear.stock > 0;
 
   return (
@@ -54,4 +54,4 @@ export function GearCard({ gear }: { gear: GearItem }) {
       </Card>
     </Link>
   );
-}
+};

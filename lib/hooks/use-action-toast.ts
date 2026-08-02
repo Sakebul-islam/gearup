@@ -4,8 +4,7 @@ import { useEffect, useRef } from "react";
 import { toast } from "sonner";
 import type { ActionState } from "@/lib/types";
 
-/** Fires a toast whenever a useActionState-driven Server Action resolves. */
-export function useActionToast(state: ActionState, successMessage?: string) {
+export const useActionToast = (state: ActionState, successMessage?: string) => {
   const lastState = useRef<ActionState>(null);
 
   useEffect(() => {
@@ -18,4 +17,4 @@ export function useActionToast(state: ActionState, successMessage?: string) {
       toast.error(state.message || "Something went wrong. Please try again.");
     }
   }, [state, successMessage]);
-}
+};

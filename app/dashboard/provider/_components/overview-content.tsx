@@ -15,7 +15,7 @@ import { getCurrentUser } from "@/lib/session";
 import { formatCurrency, formatDate } from "@/lib/format";
 import type { GearItem, RentalOrder } from "@/lib/types";
 
-export async function OverviewContent() {
+export const OverviewContent = async () => {
   const [user, gearRes, newRequestsRes, readyForPickupRes, activeRentalsRes, recentRes] =
     await Promise.all([
       getCurrentUser(),
@@ -139,4 +139,4 @@ export async function OverviewContent() {
       </Card>
     </div>
   );
-}
+};

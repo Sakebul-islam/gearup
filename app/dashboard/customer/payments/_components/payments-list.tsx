@@ -16,11 +16,11 @@ import { apiFetch } from "@/lib/api";
 import type { Payment } from "@/lib/types";
 import { formatCurrency, formatDate } from "../../_lib/format";
 
-export async function PaymentsList({
+export const PaymentsList = async ({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | undefined>>;
-}) {
+}) => {
   const params = await searchParams;
   const qs = new URLSearchParams(
     Object.fromEntries(Object.entries(params).filter(([, v]) => v !== undefined)) as Record<
@@ -96,4 +96,4 @@ export async function PaymentsList({
       {result.meta && <PaginationControls meta={result.meta} />}
     </div>
   );
-}
+};

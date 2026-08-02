@@ -11,14 +11,10 @@ const ACCESS_TOKEN_COOKIE_OPTIONS = {
   httpOnly: true,
   secure: process.env.NODE_ENV === "production",
   sameSite: "lax" as const,
-  maxAge: 60 * 60 * 24 * 7, // matches backend JWT_ACCESS_EXPIRES_IN=7d
+  maxAge: 60 * 60 * 24 * 7,
 };
 
-export async function loginAction(
-  redirectTo: string,
-  _prevState: ActionState,
-  formData: FormData,
-): Promise<ActionState> {
+export const loginAction = async (redirectTo: string, _prevState: ActionState, formData: FormData): Promise<ActionState> => {
   const v = createValidator();
   const email = v.email(formData, "email");
   const password = v.requiredString(formData, "password", { min: 1 });
@@ -33,12 +29,9 @@ export async function loginAction(
   const cookieStore = await cookies();
   cookieStore.set("accessToken", result.data.accessToken, ACCESS_TOKEN_COOKIE_OPTIONS);
   redirect(redirectTo || DASHBOARD_PATH_BY_ROLE[result.data.user.role]);
-}
+};
 
-export async function registerAction(
-  _prevState: ActionState,
-  formData: FormData,
-): Promise<ActionState> {
+export const registerAction = async (_prevState: ActionState, formData: FormData): Promise<ActionState> => {
   const v = createValidator();
   const name = v.requiredString(formData, "name", { min: 2, max: 255 });
   const email = v.email(formData, "email");
@@ -54,18 +47,15 @@ export async function registerAction(
   });
   if (!registerResult.success) return registerResult;
 
-  // Auto-login with the same credentials right after registering, for a
-  // smoother first-run experience than bouncing the user to /auth/login.
   const loginResult = await apiFetch<{ accessToken: string; user: User }>("/api/auth/login", {
     method: "POST",
     body: { email, password },
   });
   if (!loginResult.success) {
-    // Account was created successfully; fall back to a manual login.
     redirect("/auth/login");
   }
 
   const cookieStore = await cookies();
   cookieStore.set("accessToken", loginResult.data.accessToken, ACCESS_TOKEN_COOKIE_OPTIONS);
   redirect(DASHBOARD_PATH_BY_ROLE[loginResult.data.user.role]);
-}
+};

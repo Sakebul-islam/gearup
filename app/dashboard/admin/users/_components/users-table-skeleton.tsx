@@ -1,7 +1,7 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
-export function UsersTableSkeleton() {
+export const UsersTableSkeleton = () => {
   return (
     <div className="overflow-hidden rounded-lg border border-border">
       <Table>
@@ -42,4 +42,4 @@ export function UsersTableSkeleton() {
       </Table>
     </div>
   );
-}
+};

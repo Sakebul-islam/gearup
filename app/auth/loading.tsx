@@ -1,6 +1,6 @@
 import { Skeleton } from "@/components/ui/skeleton";
 
-export default function AuthLoading() {
+const AuthLoading = () => {
   return (
     <div className="w-full max-w-sm space-y-4">
       <Skeleton className="h-8 w-2/3" />
@@ -9,4 +9,6 @@ export default function AuthLoading() {
       <Skeleton className="h-9 w-full" />
     </div>
   );
-}
+};
+
+export default AuthLoading;

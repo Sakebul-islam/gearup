@@ -6,16 +6,9 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Sun01Icon, Moon02Icon } from "@hugeicons/core-free-icons";
 import { Button } from "@/components/ui/button";
 
-export function ThemeToggle() {
-  // `resolvedTheme` is the actual applied theme — it resolves "system" down
-  // to "light"/"dark" based on the OS preference, which is what the initial
-  // click should flip away from. After that, next-themes stores an explicit
-  // light/dark choice (no more "system" tracking, by design).
+export const ThemeToggle = () => {
   const { resolvedTheme, setTheme } = useTheme();
 
-  // Avoid a hydration mismatch: resolvedTheme is undefined until mounted
-  // client-side. useSyncExternalStore (rather than an effect + setState) is
-  // React's recommended way to read this kind of client-only value.
   const mounted = useSyncExternalStore(
     () => () => {},
     () => true,
@@ -38,4 +31,4 @@ export function ThemeToggle() {
       )}
     </Button>
   );
-}
+};

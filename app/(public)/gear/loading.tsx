@@ -1,7 +1,7 @@
 import { GearFiltersSkeleton } from "./_components/gear-filters-skeleton";
 import { GearGridSkeleton } from "./_components/gear-grid-skeleton";
 
-export default function GearLoading() {
+const GearLoading = () => {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="mb-8 space-y-2">
@@ -14,4 +14,6 @@ export default function GearLoading() {
       </div>
     </div>
   );
-}
+};
+
+export default GearLoading;

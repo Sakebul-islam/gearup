@@ -1,6 +1,6 @@
 import { Skeleton } from "@/components/ui/skeleton";
 
-export function GearInventorySkeleton() {
+export const GearInventorySkeleton = () => {
   return (
     <div className="rounded-lg border border-border p-4">
       <div className="space-y-3">
@@ -19,4 +19,4 @@ export function GearInventorySkeleton() {
       </div>
     </div>
   );
-}
+};

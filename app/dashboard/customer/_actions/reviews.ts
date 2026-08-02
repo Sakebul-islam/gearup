@@ -5,12 +5,7 @@ import { apiFetch } from "@/lib/api";
 import { createValidator, validationErrorResponse } from "@/lib/validation";
 import type { ActionState } from "@/lib/types";
 
-export async function createReviewAction(
-  gearItemId: string,
-  rentalOrderId: string,
-  _prevState: ActionState,
-  formData: FormData,
-): Promise<ActionState> {
+export const createReviewAction = async (gearItemId: string, rentalOrderId: string, _prevState: ActionState, formData: FormData): Promise<ActionState> => {
   const v = createValidator();
   const rating = v.requiredNumber(formData, "rating", { min: 1, max: 5, integer: true });
   const comment = v.optionalString(formData, "comment", { max: 1000 });
@@ -24,4 +19,4 @@ export async function createReviewAction(
     revalidatePath(`/dashboard/customer/orders/${rentalOrderId}`);
   }
   return result;
-}
+};

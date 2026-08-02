@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 
-export default function OrderDetailLoading() {
+const OrderDetailLoading = () => {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -30,4 +30,6 @@ export default function OrderDetailLoading() {
       </Card>
     </div>
   );
-}
+};
+
+export default OrderDetailLoading;

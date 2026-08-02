@@ -3,11 +3,11 @@ import { RentalsStatusFilter } from "./_components/rentals-status-filter";
 import { RentalsTable } from "./_components/rentals-table";
 import { RentalsTableSkeleton } from "./_components/rentals-table-skeleton";
 
-export default function AdminRentalsPage({
+const AdminRentalsPage = ({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | undefined>>;
-}) {
+}) => {
   return (
     <div className="space-y-6">
       <div>
@@ -24,4 +24,6 @@ export default function AdminRentalsPage({
       </Suspense>
     </div>
   );
-}
+};
+
+export default AdminRentalsPage;

@@ -11,11 +11,11 @@ import type { RentalOrder } from "@/lib/types";
 import { formatCurrency, formatDate } from "../../../_lib/format";
 import { PayForm } from "./_components/pay-form";
 
-export default async function PayOrderPage({
+const PayOrderPage = async ({
   params,
 }: {
   params: Promise<{ id: string }>;
-}) {
+}) => {
   const { id } = await params;
   const result = await apiFetch<RentalOrder>(`/api/rentals/${id}`, { cache: "no-store" });
 
@@ -85,4 +85,6 @@ export default async function PayOrderPage({
       </Button>
     </div>
   );
-}
+};
+
+export default PayOrderPage;

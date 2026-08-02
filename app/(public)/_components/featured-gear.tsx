@@ -2,7 +2,7 @@ import { apiFetch } from "@/lib/api";
 import type { GearItem } from "@/lib/types";
 import { GearCard } from "@/app/(public)/gear/_components/gear-card";
 
-export async function FeaturedGear() {
+export const FeaturedGear = async () => {
   const result = await apiFetch<GearItem[]>(
     "/api/gear?limit=6&sortBy=createdAt&sortOrder=desc",
     { next: { revalidate: 60 } },
@@ -29,4 +29,4 @@ export async function FeaturedGear() {
       ))}
     </div>
   );
-}
+};

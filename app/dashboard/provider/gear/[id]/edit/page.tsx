@@ -6,7 +6,7 @@ import type { Category, GearItem } from "@/lib/types";
 import { GearForm } from "../../_components/gear-form";
 import { DeleteGearButton } from "../../_components/delete-gear-button";
 
-export default async function EditGearPage({ params }: { params: Promise<{ id: string }> }) {
+const EditGearPage = async ({ params }: { params: Promise<{ id: string }> }) => {
   const { id } = await params;
 
   const [user, gearResult, categoriesResult] = await Promise.all([
@@ -22,9 +22,6 @@ export default async function EditGearPage({ params }: { params: Promise<{ id: s
   const gear = gearResult.data;
   const categories = categoriesResult.success ? categoriesResult.data : [];
 
-  // Real ownership is enforced by the backend on every PUT/DELETE regardless
-  // — this is just an extra safety/UX check so a provider never sees (let
-  // alone submits) an edit form for gear that isn't theirs.
   if (!user || gear.providerId !== user.id) {
     return (
       <div className="mx-auto max-w-2xl">
@@ -56,4 +53,6 @@ export default async function EditGearPage({ params }: { params: Promise<{ id: s
       <GearForm categories={categories} gear={gear} />
     </div>
   );
-}
+};
+
+export default EditGearPage;

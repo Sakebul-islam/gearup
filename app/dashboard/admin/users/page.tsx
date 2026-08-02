@@ -3,11 +3,11 @@ import { UsersFilters } from "./_components/users-filters";
 import { UsersTable } from "./_components/users-table";
 import { UsersTableSkeleton } from "./_components/users-table-skeleton";
 
-export default function AdminUsersPage({
+const AdminUsersPage = ({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | undefined>>;
-}) {
+}) => {
   return (
     <div className="space-y-6">
       <div>
@@ -24,4 +24,6 @@ export default function AdminUsersPage({
       </Suspense>
     </div>
   );
-}
+};
+
+export default AdminUsersPage;

@@ -21,14 +21,14 @@ const CATEGORY_PHOTO: Record<string, { src: string; credit: string }> = {
   },
 };
 
-async function getCategories(): Promise<Category[]> {
+const getCategories = async (): Promise<Category[]> => {
   const result = await apiFetch<Category[]>("/api/categories", {
     next: { revalidate: 300 },
   });
   return result.success ? result.data : [];
-}
+};
 
-export async function HeroShowcase() {
+export const HeroShowcase = async () => {
   const categories = await getCategories();
   const items = categories.slice(0, 4).filter((category) => CATEGORY_PHOTO[category.name]);
 
@@ -62,4 +62,4 @@ export async function HeroShowcase() {
       })}
     </div>
   );
-}
+};

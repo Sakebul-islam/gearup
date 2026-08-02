@@ -3,8 +3,8 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
-export async function logoutAction() {
+export const logoutAction = async () => {
   const cookieStore = await cookies();
   cookieStore.delete("accessToken");
   redirect("/auth/login");
-}
+};

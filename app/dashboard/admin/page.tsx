@@ -14,11 +14,11 @@ import { apiFetch } from "@/lib/api";
 import type { ApiResponse } from "@/lib/types";
 import { StatCard } from "./_components/stat-card";
 
-function countOf(result: ApiResponse<unknown>): number | null {
+const countOf = (result: ApiResponse<unknown>): number | null => {
   return result.success ? (result.meta?.total ?? 0) : null;
-}
+};
 
-export default async function AdminOverviewPage() {
+const AdminOverviewPage = async () => {
   const [
     totalUsers,
     providers,
@@ -101,4 +101,6 @@ export default async function AdminOverviewPage() {
       </div>
     </div>
   );
-}
+};
+
+export default AdminOverviewPage;

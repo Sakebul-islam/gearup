@@ -1,6 +1,6 @@
 import { Skeleton } from "@/components/ui/skeleton";
 
-export default function GearDetailLoading() {
+const GearDetailLoading = () => {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
@@ -25,4 +25,6 @@ export default function GearDetailLoading() {
       </div>
     </div>
   );
-}
+};
+
+export default GearDetailLoading;

@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { OverviewContent } from "./_components/overview-content";
 import { OverviewSkeleton } from "./_components/overview-skeleton";
 
-export default function ProviderOverviewPage() {
+const ProviderOverviewPage = () => {
   return (
     <div className="space-y-6">
       <div>
@@ -16,4 +16,6 @@ export default function ProviderOverviewPage() {
       </Suspense>
     </div>
   );
-}
+};
+
+export default ProviderOverviewPage;

@@ -1,7 +1,7 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import { OrdersListSkeleton } from "./_components/orders-list-skeleton";
 
-export default function OrdersLoading() {
+const OrdersLoading = () => {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -14,4 +14,6 @@ export default function OrdersLoading() {
       <OrdersListSkeleton />
     </div>
   );
-}
+};
+
+export default OrdersLoading;

@@ -13,11 +13,11 @@ import { ToggleUserStatusButton } from "./toggle-user-status-button";
 
 const PAGE_SIZE = 10;
 
-export async function UsersTable({
+export const UsersTable = async ({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | undefined>>;
-}) {
+}) => {
   const params = await searchParams;
   const page = Number(params.page) > 0 ? Number(params.page) : 1;
 
@@ -105,4 +105,4 @@ export async function UsersTable({
       {usersResult.meta && <PaginationControls meta={usersResult.meta} />}
     </div>
   );
-}
+};

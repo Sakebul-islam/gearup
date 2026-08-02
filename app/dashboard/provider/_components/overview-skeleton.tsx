@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 
-export function OverviewSkeleton() {
+export const OverviewSkeleton = () => {
   return (
     <div className="space-y-8">
       <Skeleton className="h-5 w-48" />
@@ -34,4 +34,4 @@ export function OverviewSkeleton() {
       </Card>
     </div>
   );
-}
+};

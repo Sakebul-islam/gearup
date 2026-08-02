@@ -1,7 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 
-function StatCardSkeleton() {
+const StatCardSkeleton = () => {
   return (
     <Card>
       <CardContent className="flex items-start justify-between gap-3">
@@ -13,9 +13,9 @@ function StatCardSkeleton() {
       </CardContent>
     </Card>
   );
-}
+};
 
-export default function AdminOverviewLoading() {
+const AdminOverviewLoading = () => {
   return (
     <div className="space-y-8">
       <div className="space-y-2">
@@ -40,4 +40,6 @@ export default function AdminOverviewLoading() {
       </div>
     </div>
   );
-}
+};
+
+export default AdminOverviewLoading;

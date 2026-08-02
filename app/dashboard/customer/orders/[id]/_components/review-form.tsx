@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { StarIcon } from "@hugeicons/core-free-icons";
 import { Button } from "@/components/ui/button";
@@ -11,7 +11,7 @@ import { useActionToast } from "@/lib/hooks/use-action-toast";
 import { cn } from "@/lib/utils";
 import { createReviewAction } from "@/app/dashboard/customer/_actions/reviews";
 
-export function ReviewForm({
+export const ReviewForm = ({
   gearItemId,
   rentalOrderId,
   onSubmitted,
@@ -19,7 +19,7 @@ export function ReviewForm({
   gearItemId: string;
   rentalOrderId: string;
   onSubmitted?: () => void;
-}) {
+}) => {
   const [state, formAction, pending] = useActionState(
     createReviewAction.bind(null, gearItemId, rentalOrderId),
     null,
@@ -29,12 +29,15 @@ export function ReviewForm({
 
   useActionToast(state, "Review submitted! Thanks for your feedback.");
 
+  const onSubmittedRef = useRef(onSubmitted);
+  useEffect(() => {
+    onSubmittedRef.current = onSubmitted;
+  });
+
   useEffect(() => {
     if (state?.success) {
-      onSubmitted?.();
+      onSubmittedRef.current?.();
     }
-    // Only react when the resolved action state changes.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state]);
 
   const issues = state && !state.success ? state.errorDetails?.issues : undefined;
@@ -93,4 +96,4 @@ export function ReviewForm({
       </Button>
     </form>
   );
-}
+};

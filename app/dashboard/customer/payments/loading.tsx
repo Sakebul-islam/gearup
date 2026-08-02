@@ -1,6 +1,6 @@
 import { PaymentsListSkeleton } from "./_components/payments-list-skeleton";
 
-export default function PaymentsLoading() {
+const PaymentsLoading = () => {
   return (
     <div className="space-y-6">
       <div>
@@ -10,4 +10,6 @@ export default function PaymentsLoading() {
       <PaymentsListSkeleton />
     </div>
   );
-}
+};
+
+export default PaymentsLoading;

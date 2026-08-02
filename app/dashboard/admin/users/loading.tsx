@@ -1,7 +1,7 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import { UsersTableSkeleton } from "./_components/users-table-skeleton";
 
-export default function AdminUsersLoading() {
+const AdminUsersLoading = () => {
   return (
     <div className="space-y-6">
       <div className="space-y-2">
@@ -16,4 +16,6 @@ export default function AdminUsersLoading() {
       <UsersTableSkeleton />
     </div>
   );
-}
+};
+
+export default AdminUsersLoading;

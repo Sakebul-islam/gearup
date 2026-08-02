@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Register — GearUp",
 };
 
-export default function RegisterPage() {
+const RegisterPage = () => {
   return (
     <Card className="w-full max-w-md">
       <CardHeader>
@@ -20,4 +20,6 @@ export default function RegisterPage() {
       </CardContent>
     </Card>
   );
-}
+};
+
+export default RegisterPage;

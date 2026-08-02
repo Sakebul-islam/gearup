@@ -3,7 +3,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { PackageIcon } from "@hugeicons/core-free-icons";
 import { Button } from "@/components/ui/button";
 
-export default function GearNotFound() {
+const GearNotFound = () => {
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-xl flex-col items-center justify-center gap-4 px-4 text-center">
       <div className="flex size-14 items-center justify-center rounded-full bg-muted text-muted-foreground">
@@ -21,4 +21,6 @@ export default function GearNotFound() {
       </Button>
     </div>
   );
-}
+};
+
+export default GearNotFound;

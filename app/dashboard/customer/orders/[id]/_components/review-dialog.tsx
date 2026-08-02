@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/dialog";
 import { ReviewForm } from "./review-form";
 
-export function ReviewDialog({
+export const ReviewDialog = ({
   gearItemId,
   gearItemName,
   rentalOrderId,
@@ -22,7 +22,7 @@ export function ReviewDialog({
   gearItemId: string;
   gearItemName: string;
   rentalOrderId: string;
-}) {
+}) => {
   const [open, setOpen] = useState(false);
 
   return (
@@ -48,4 +48,4 @@ export function ReviewDialog({
       </DialogContent>
     </Dialog>
   );
-}
+};

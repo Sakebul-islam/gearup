@@ -6,13 +6,13 @@ import type { BookedRange, GearItem, User } from "@/lib/types";
 
 type GearWithAvailability = GearItem & { bookedRanges: BookedRange[] };
 
-export function RentNowSection({
+export const RentNowSection = ({
   gear,
   user,
 }: {
   gear: GearWithAvailability;
   user: User | null;
-}) {
+}) => {
   const inStock = gear.isAvailable && gear.stock > 0;
 
   if (!inStock) {
@@ -58,4 +58,4 @@ export function RentNowSection({
       bookedRanges={gear.bookedRanges}
     />
   );
-}
+};

@@ -1,7 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
-export function AvailabilityBadge({ isAvailable, className }: { isAvailable: boolean; className?: string }) {
+export const AvailabilityBadge = ({ isAvailable, className }: { isAvailable: boolean; className?: string }) => {
   return (
     <Badge
       className={cn(
@@ -14,4 +14,4 @@ export function AvailabilityBadge({ isAvailable, className }: { isAvailable: boo
       {isAvailable ? "Available" : "Unavailable"}
     </Badge>
   );
-}
+};

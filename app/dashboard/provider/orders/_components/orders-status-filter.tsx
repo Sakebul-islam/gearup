@@ -21,7 +21,7 @@ const STATUS_OPTIONS: { value: RentalStatus; label: string }[] = [
 
 const ALL_VALUE = "ALL";
 
-export function OrdersStatusFilter() {
+export const OrdersStatusFilter = () => {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -54,4 +54,4 @@ export function OrdersStatusFilter() {
       </SelectContent>
     </Select>
   );
-}
+};

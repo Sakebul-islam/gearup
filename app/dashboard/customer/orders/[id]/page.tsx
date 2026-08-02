@@ -57,11 +57,11 @@ const STATUS_INFO: Record<
   },
 };
 
-export default async function OrderDetailPage({
+const OrderDetailPage = async ({
   params,
 }: {
   params: Promise<{ id: string }>;
-}) {
+}) => {
   const { id } = await params;
   const result = await apiFetch<RentalOrder>(`/api/rentals/${id}`, { cache: "no-store" });
 
@@ -167,4 +167,6 @@ export default async function OrderDetailPage({
       )}
     </div>
   );
-}
+};
+
+export default OrderDetailPage;

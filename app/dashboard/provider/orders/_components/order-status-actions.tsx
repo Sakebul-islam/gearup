@@ -13,9 +13,6 @@ type NextAction = {
   variant?: "default" | "outline" | "destructive";
 };
 
-// Only the transitions a provider is actually allowed to make from each
-// status — matches the backend's own transition rules, so there are no
-// dead-end buttons that would 400 on click.
 const NEXT_ACTIONS: Record<RentalStatus, NextAction[]> = {
   PLACED: [
     { status: "CONFIRMED", label: "Confirm", toastMessage: "Order confirmed", variant: "default" },
@@ -44,7 +41,7 @@ const NEXT_ACTIONS: Record<RentalStatus, NextAction[]> = {
   CANCELLED: [],
 };
 
-export function OrderStatusActions({ orderId, status }: { orderId: string; status: RentalStatus }) {
+export const OrderStatusActions = ({ orderId, status }: { orderId: string; status: RentalStatus }) => {
   const [pending, startTransition] = useTransition();
   const [pendingStatus, setPendingStatus] = useState<RentalStatus | null>(null);
   const actions = NEXT_ACTIONS[status];
@@ -76,4 +73,4 @@ export function OrderStatusActions({ orderId, status }: { orderId: string; statu
       ))}
     </div>
   );
-}
+};

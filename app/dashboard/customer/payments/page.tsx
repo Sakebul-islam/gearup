@@ -2,11 +2,11 @@ import { Suspense } from "react";
 import { PaymentsList } from "./_components/payments-list";
 import { PaymentsListSkeleton } from "./_components/payments-list-skeleton";
 
-export default function PaymentsPage({
+const PaymentsPage = ({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | undefined>>;
-}) {
+}) => {
   return (
     <div className="space-y-6">
       <div>
@@ -18,4 +18,6 @@ export default function PaymentsPage({
       </Suspense>
     </div>
   );
-}
+};
+
+export default PaymentsPage;

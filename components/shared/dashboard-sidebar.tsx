@@ -35,7 +35,7 @@ const ITEMS_BY_ROLE: Record<Role, SidebarItem[]> = {
   ],
 };
 
-function NavLinks({ items, pathname }: { items: SidebarItem[]; pathname: string }) {
+const NavLinks = ({ items, pathname }: { items: SidebarItem[]; pathname: string }) => {
   return items.map((item) => {
     const isActive = pathname === item.href;
     return (
@@ -54,9 +54,9 @@ function NavLinks({ items, pathname }: { items: SidebarItem[]; pathname: string 
       </Link>
     );
   });
-}
+};
 
-export function DashboardSidebar({ role }: { role: Role }) {
+export const DashboardSidebar = ({ role }: { role: Role }) => {
   const pathname = usePathname();
   const items = ITEMS_BY_ROLE[role];
 
@@ -74,4 +74,4 @@ export function DashboardSidebar({ role }: { role: Role }) {
       </aside>
     </>
   );
-}
+};

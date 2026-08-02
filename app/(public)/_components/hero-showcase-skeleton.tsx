@@ -1,4 +1,4 @@
-export function HeroShowcaseSkeleton() {
+export const HeroShowcaseSkeleton = () => {
   return (
     <div className="relative mx-auto grid w-full max-w-sm grid-cols-2 gap-4 sm:max-w-md">
       {Array.from({ length: 4 }).map((_, index) => (
@@ -10,4 +10,4 @@ export function HeroShowcaseSkeleton() {
       ))}
     </div>
   );
-}
+};

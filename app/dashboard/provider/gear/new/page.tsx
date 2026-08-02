@@ -3,7 +3,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import type { Category } from "@/lib/types";
 import { GearForm } from "../_components/gear-form";
 
-export default async function NewGearPage() {
+const NewGearPage = async () => {
   const result = await apiFetch<Category[]>("/api/categories", { cache: "no-store" });
   const categories = result.success ? result.data : [];
 
@@ -23,4 +23,6 @@ export default async function NewGearPage() {
       <GearForm categories={categories} />
     </div>
   );
-}
+};
+
+export default NewGearPage;

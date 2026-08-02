@@ -2,11 +2,11 @@ import { Suspense } from "react";
 import { GearTable } from "./_components/gear-table";
 import { GearTableSkeleton } from "./_components/gear-table-skeleton";
 
-export default function AdminGearPage({
+const AdminGearPage = ({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | undefined>>;
-}) {
+}) => {
   return (
     <div className="space-y-6">
       <div>
@@ -21,4 +21,6 @@ export default function AdminGearPage({
       </Suspense>
     </div>
   );
-}
+};
+
+export default AdminGearPage;

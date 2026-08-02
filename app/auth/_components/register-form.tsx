@@ -28,7 +28,7 @@ const ROLE_OPTIONS = [
   },
 ] as const;
 
-export function RegisterForm() {
+export const RegisterForm = () => {
   const [state, formAction, pending] = useActionState<ActionState, FormData>(
     registerAction,
     null,
@@ -114,4 +114,4 @@ export function RegisterForm() {
       </p>
     </form>
   );
-}
+};

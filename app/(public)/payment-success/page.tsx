@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { confirmPaymentAction } from "@/app/dashboard/customer/_actions/payments";
 import { formatCurrency } from "@/app/dashboard/customer/_lib/format";
 
-function ErrorState({ message }: { message: string }) {
+const ErrorState = ({ message }: { message: string }) => {
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center gap-4 px-4 text-center">
       <div className="flex size-16 items-center justify-center rounded-full bg-destructive/10 text-destructive">
@@ -25,13 +25,13 @@ function ErrorState({ message }: { message: string }) {
       </div>
     </div>
   );
-}
+};
 
-export default async function PaymentSuccessPage({
+const PaymentSuccessPage = async ({
   searchParams,
 }: {
   searchParams: Promise<{ session_id?: string }>;
-}) {
+}) => {
   const { session_id: sessionId } = await searchParams;
 
   if (!sessionId) {
@@ -70,4 +70,6 @@ export default async function PaymentSuccessPage({
       </div>
     </div>
   );
-}
+};
+
+export default PaymentSuccessPage;

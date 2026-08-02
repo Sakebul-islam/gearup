@@ -34,7 +34,7 @@ const SORT_OPTIONS = [
   { value: "name-desc", label: "Name: Z to A" },
 ] as const;
 
-export function GearFiltersForm({ categories, brands, providers }: GearFiltersFormProps) {
+export const GearFiltersForm = ({ categories, brands, providers }: GearFiltersFormProps) => {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -43,11 +43,6 @@ export function GearFiltersForm({ categories, brands, providers }: GearFiltersFo
   const [minPrice, setMinPrice] = useState(() => searchParams.get("minPrice") ?? "");
   const [maxPrice, setMaxPrice] = useState(() => searchParams.get("maxPrice") ?? "");
 
-  // Keep local text-field state synced whenever the URL changes from elsewhere
-  // (e.g. "Clear filters", browser back/forward navigation). Adjusting state
-  // during render (rather than in an effect) avoids an extra render pass —
-  // this is React's recommended pattern for "resetting state when a prop
-  // changes": https://react.dev/learn/you-might-not-need-an-effect
   const searchParamsKey = searchParams.toString();
   const [syncedKey, setSyncedKey] = useState(searchParamsKey);
   if (syncedKey !== searchParamsKey) {
@@ -255,4 +250,4 @@ export function GearFiltersForm({ categories, brands, providers }: GearFiltersFo
       </div>
     </aside>
   );
-}
+};

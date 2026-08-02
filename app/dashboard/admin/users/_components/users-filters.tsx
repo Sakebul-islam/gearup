@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Search01Icon } from "@hugeicons/core-free-icons";
@@ -18,7 +18,7 @@ const ROLE_OPTIONS: Role[] = ["ADMIN", "PROVIDER", "CUSTOMER"];
 const STATUS_OPTIONS: UserStatus[] = ["ACTIVE", "SUSPENDED"];
 const DEBOUNCE_MS = 400;
 
-export function UsersFilters() {
+export const UsersFilters = () => {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -28,27 +28,24 @@ export function UsersFilters() {
   const [syncedSearchTerm, setSyncedSearchTerm] = useState(urlSearchTerm);
   const isFirstRun = useRef(true);
 
-  // Keep the local text field synced when the URL changes from elsewhere
-  // (browser back/forward, clearing filters, etc). Adjusting state during
-  // render — rather than in an effect — avoids an extra render pass; see
-  // https://react.dev/learn/you-might-not-need-an-effect#adjusting-some-state-when-a-prop-changes
   if (urlSearchTerm !== syncedSearchTerm) {
     setSyncedSearchTerm(urlSearchTerm);
     setSearch(urlSearchTerm);
   }
 
-  const updateParams = (updates: Record<string, string | undefined>) => {
-    const params = new URLSearchParams(searchParams.toString());
-    for (const [key, value] of Object.entries(updates)) {
-      if (value === undefined || value === "") params.delete(key);
-      else params.set(key, value);
-    }
-    params.set("page", "1");
-    router.replace(`${pathname}?${params.toString()}`);
-  };
+  const updateParams = useCallback(
+    (updates: Record<string, string | undefined>) => {
+      const params = new URLSearchParams(searchParams.toString());
+      for (const [key, value] of Object.entries(updates)) {
+        if (value === undefined || value === "") params.delete(key);
+        else params.set(key, value);
+      }
+      params.set("page", "1");
+      router.replace(`${pathname}?${params.toString()}`);
+    },
+    [searchParams, pathname, router],
+  );
 
-  // Debounce the free-text search so we don't push a URL update on every
-  // keystroke.
   useEffect(() => {
     if (isFirstRun.current) {
       isFirstRun.current = false;
@@ -58,8 +55,7 @@ export function UsersFilters() {
       updateParams({ searchTerm: search.trim() || undefined });
     }, DEBOUNCE_MS);
     return () => clearTimeout(handle);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [search]);
+  }, [search, updateParams]);
 
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -113,4 +109,4 @@ export function UsersFilters() {
       </Select>
     </div>
   );
-}
+};

@@ -1,7 +1,7 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import { RentalsTableSkeleton } from "./_components/rentals-table-skeleton";
 
-export default function AdminRentalsLoading() {
+const AdminRentalsLoading = () => {
   return (
     <div className="space-y-6">
       <div className="space-y-2">
@@ -12,4 +12,6 @@ export default function AdminRentalsLoading() {
       <RentalsTableSkeleton />
     </div>
   );
-}
+};
+
+export default AdminRentalsLoading;

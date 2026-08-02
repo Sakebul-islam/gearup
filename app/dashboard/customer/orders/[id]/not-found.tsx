@@ -3,7 +3,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { ShoppingCart01Icon } from "@hugeicons/core-free-icons";
 import { Button } from "@/components/ui/button";
 
-export default function OrderNotFound() {
+const OrderNotFound = () => {
   return (
     <div className="flex min-h-[50vh] flex-col items-center justify-center gap-4 px-4 text-center">
       <div className="flex size-14 items-center justify-center rounded-full bg-muted text-muted-foreground">
@@ -20,4 +20,6 @@ export default function OrderNotFound() {
       </Button>
     </div>
   );
-}
+};
+
+export default OrderNotFound;

@@ -17,16 +17,16 @@ import {
 } from "@/components/ui/dialog";
 import { deleteGearAction } from "../../_actions/gear";
 
-export function DeleteGearButton({
+export const DeleteGearButton = ({
   gearId,
   gearName,
   redirectTo,
 }: {
   gearId: string;
   gearName: string;
-  /** When provided, navigate here after a successful delete (used from the edit page). */
+
   redirectTo?: string;
-}) {
+}) => {
   const [open, setOpen] = useState(false);
   const [pending, startTransition] = useTransition();
   const router = useRouter();
@@ -35,8 +35,6 @@ export function DeleteGearButton({
     startTransition(async () => {
       const result = await deleteGearAction(gearId);
       if (!result?.success) {
-        // Expected/normal case: backend refuses to delete gear that already
-        // has order history. Surface it as a toast, not a bug.
         toast.error(result?.message ?? "Something went wrong. Please try again.");
         setOpen(false);
         return;
@@ -74,4 +72,4 @@ export function DeleteGearButton({
       </DialogContent>
     </Dialog>
   );
-}
+};

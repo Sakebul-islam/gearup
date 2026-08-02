@@ -3,7 +3,7 @@ import type { IconSvgElement } from "@hugeicons/react";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
-export function StatCard({
+export const StatCard = ({
   label,
   value,
   icon,
@@ -15,7 +15,7 @@ export function StatCard({
   icon: IconSvgElement;
   iconClassName?: string;
   hint?: string;
-}) {
+}) => {
   return (
     <Card>
       <CardContent className="flex items-start justify-between gap-3">
@@ -35,4 +35,4 @@ export function StatCard({
       </CardContent>
     </Card>
   );
-}
+};

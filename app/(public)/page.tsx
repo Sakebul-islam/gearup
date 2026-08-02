@@ -36,10 +36,10 @@ const VALUE_PROPS = [
   },
 ];
 
-export default function HomePage() {
+const HomePage = () => {
   return (
     <div>
-      {/* Hero */}
+
       <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-primary/5 to-background">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
           <div className="space-y-6">
@@ -73,7 +73,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Value props */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
           {VALUE_PROPS.map((item) => (
@@ -88,7 +87,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Featured gear */}
       <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="mb-6 flex items-end justify-between gap-4">
           <div>
@@ -116,7 +114,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Bottom CTA */}
       <section className="border-t border-border bg-muted/40">
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 px-4 py-16 text-center sm:px-6 lg:px-8">
           <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -138,4 +135,6 @@ export default function HomePage() {
       </section>
     </div>
   );
-}
+};
+
+export default HomePage;

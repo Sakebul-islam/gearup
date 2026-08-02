@@ -3,7 +3,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Cancel01Icon } from "@hugeicons/core-free-icons";
 import { Button } from "@/components/ui/button";
 
-export default function PaymentCancelPage() {
+const PaymentCancelPage = () => {
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center gap-4 px-4 text-center">
       <div className="flex size-16 items-center justify-center rounded-full bg-muted text-muted-foreground">
@@ -26,4 +26,6 @@ export default function PaymentCancelPage() {
       </div>
     </div>
   );
-}
+};
+
+export default PaymentCancelPage;

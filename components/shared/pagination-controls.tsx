@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/pagination";
 import type { ApiMeta } from "@/lib/types";
 
-export function PaginationControls({ meta }: { meta: ApiMeta }) {
+export const PaginationControls = ({ meta }: { meta: ApiMeta }) => {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const totalPage = meta.totalPage ?? Math.ceil(meta.total / meta.limit) ?? 1;
@@ -58,4 +58,4 @@ export function PaginationControls({ meta }: { meta: ApiMeta }) {
       </PaginationContent>
     </Pagination>
   );
-}
+};

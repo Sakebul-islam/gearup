@@ -11,7 +11,7 @@ import { useActionToast } from "@/lib/hooks/use-action-toast";
 import { loginAction } from "../_actions/auth-actions";
 import type { ActionState } from "@/lib/types";
 
-export function LoginForm() {
+export const LoginForm = () => {
   const searchParams = useSearchParams();
   const redirectTo = searchParams.get("redirectTo") ?? "";
   const [state, formAction, pending] = useActionState<ActionState, FormData>(
@@ -44,4 +44,4 @@ export function LoginForm() {
       </p>
     </form>
   );
-}
+};

@@ -7,11 +7,11 @@ import { GearCard } from "./gear-card";
 
 const DEFAULT_LIMIT = 9;
 
-export async function GearGrid({
+export const GearGrid = async ({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | undefined>>;
-}) {
+}) => {
   const params = await searchParams;
 
   const qsEntries = Object.entries({
@@ -68,4 +68,4 @@ export async function GearGrid({
       {result.meta && <PaginationControls meta={result.meta} />}
     </div>
   );
-}
+};

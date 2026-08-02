@@ -1,6 +1,6 @@
 import { Skeleton } from "@/components/ui/skeleton";
 
-export function GearFiltersSkeleton() {
+export const GearFiltersSkeleton = () => {
   return (
     <aside className="space-y-6">
       <Skeleton className="h-5 w-20" />
@@ -16,4 +16,4 @@ export function GearFiltersSkeleton() {
       <Skeleton className="h-9 w-full" />
     </aside>
   );
-}
+};

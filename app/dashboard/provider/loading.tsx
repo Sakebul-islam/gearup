@@ -1,6 +1,6 @@
 import { OverviewSkeleton } from "./_components/overview-skeleton";
 
-export default function ProviderOverviewLoading() {
+const ProviderOverviewLoading = () => {
   return (
     <div className="space-y-6">
       <div>
@@ -12,4 +12,6 @@ export default function ProviderOverviewLoading() {
       <OverviewSkeleton />
     </div>
   );
-}
+};
+
+export default ProviderOverviewLoading;

@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   title: "Terms of Service — GearUp",
 };
 
-export default function TermsOfServicePage() {
+const TermsOfServicePage = () => {
   return (
     <div className="mx-auto max-w-3xl space-y-8 px-4 py-12 sm:px-6 lg:px-8">
       <div className="space-y-2">
@@ -70,4 +70,6 @@ export default function TermsOfServicePage() {
       </div>
     </div>
   );
-}
+};
+
+export default TermsOfServicePage;

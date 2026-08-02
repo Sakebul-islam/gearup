@@ -15,7 +15,7 @@ const LEGAL_LINKS = [
   { label: "Terms of Service", href: "/terms" },
 ];
 
-export function Footer({ compact = false }: { compact?: boolean }) {
+export const Footer = ({ compact = false }: { compact?: boolean }) => {
   const year = new Date().getFullYear();
 
   if (compact) {
@@ -95,4 +95,4 @@ export function Footer({ compact = false }: { compact?: boolean }) {
       </div>
     </footer>
   );
-}
+};

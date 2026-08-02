@@ -11,11 +11,11 @@ import { AvailabilityBadge } from "./availability-badge";
 
 const PAGE_SIZE = 10;
 
-export async function GearTable({
+export const GearTable = async ({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | undefined>>;
-}) {
+}) => {
   const params = await searchParams;
   const page = Number(params.page) > 0 ? Number(params.page) : 1;
 
@@ -109,4 +109,4 @@ export async function GearTable({
       {result.meta && <PaginationControls meta={result.meta} />}
     </div>
   );
-}
+};

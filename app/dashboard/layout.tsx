@@ -4,9 +4,7 @@ import { DashboardSidebar } from "@/components/shared/dashboard-sidebar";
 import { Footer } from "@/components/shared/footer";
 import { getCurrentUser } from "@/lib/session";
 
-export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
-  // proxy.ts only decodes the token for routing/UX; this re-verifies against
-  // the backend (the actual authorization boundary) before rendering anything.
+const DashboardLayout = async ({ children }: { children: React.ReactNode }) => {
   const user = await getCurrentUser();
   if (!user) {
     redirect("/auth/login");
@@ -24,4 +22,6 @@ export default async function DashboardLayout({ children }: { children: React.Re
       </div>
     </div>
   );
-}
+};
+
+export default DashboardLayout;

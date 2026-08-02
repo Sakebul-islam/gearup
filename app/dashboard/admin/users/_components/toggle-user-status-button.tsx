@@ -6,13 +6,13 @@ import { Button } from "@/components/ui/button";
 import { updateUserStatusAction } from "../../_actions/users";
 import type { UserStatus } from "@/lib/types";
 
-export function ToggleUserStatusButton({
+export const ToggleUserStatusButton = ({
   userId,
   currentStatus,
 }: {
   userId: string;
   currentStatus: UserStatus;
-}) {
+}) => {
   const [pending, startTransition] = useTransition();
   const nextStatus: UserStatus = currentStatus === "ACTIVE" ? "SUSPENDED" : "ACTIVE";
 
@@ -35,4 +35,4 @@ export function ToggleUserStatusButton({
       {pending ? "Updating..." : nextStatus === "SUSPENDED" ? "Suspend" : "Activate"}
     </Button>
   );
-}
+};

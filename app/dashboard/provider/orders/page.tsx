@@ -3,11 +3,11 @@ import { OrdersTable } from "./_components/orders-table";
 import { OrdersTableSkeleton } from "./_components/orders-table-skeleton";
 import { OrdersStatusFilter } from "./_components/orders-status-filter";
 
-export default function ProviderOrdersPage({
+const ProviderOrdersPage = ({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | undefined>>;
-}) {
+}) => {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -22,4 +22,6 @@ export default function ProviderOrdersPage({
       </Suspense>
     </div>
   );
-}
+};
+
+export default ProviderOrdersPage;

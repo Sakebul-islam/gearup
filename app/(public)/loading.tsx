@@ -1,6 +1,6 @@
 import { FeaturedGearSkeleton } from "./_components/featured-gear-skeleton";
 
-export default function HomeLoading() {
+const HomeLoading = () => {
   return (
     <div>
       <section className="border-b border-border bg-gradient-to-b from-primary/5 to-background">
@@ -33,4 +33,6 @@ export default function HomeLoading() {
       </section>
     </div>
   );
-}
+};
+
+export default HomeLoading;

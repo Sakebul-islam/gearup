@@ -1,7 +1,7 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import { GearTableSkeleton } from "./_components/gear-table-skeleton";
 
-export default function AdminGearLoading() {
+const AdminGearLoading = () => {
   return (
     <div className="space-y-6">
       <div className="space-y-2">
@@ -11,4 +11,6 @@ export default function AdminGearLoading() {
       <GearTableSkeleton />
     </div>
   );
-}
+};
+
+export default AdminGearLoading;

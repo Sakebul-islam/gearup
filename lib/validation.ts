@@ -1,7 +1,4 @@
-// Dependency-free validation, mirroring backend/src/utils/validators.ts field
-// for field (same regexes, same min/max rules) so the frontend never disagrees
-// with the backend about what's valid. No zod/yup — same philosophy as the
-// backend's own hand-written validators.
+
 
 export type Issue = { path: string; message: string };
 
@@ -196,13 +193,11 @@ export const createValidator = () => {
   };
 };
 
-/** Standard shape for a failed client-side pre-check, mirroring the backend's AppError envelope. */
 export const validationErrorResponse = (issues: Issue[]) => ({
   success: false as const,
   message: "Validation failed",
   errorDetails: { name: "ValidationError", issues },
 });
 
-/** Look up the message for a field from an issues array (for inline form errors). */
 export const issueFor = (issues: Issue[] | undefined, path: string): string | undefined =>
   issues?.find((issue) => issue.path === path)?.message;

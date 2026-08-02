@@ -14,6 +14,6 @@ const ROLE_LABEL: Record<Role, string> = {
   CUSTOMER: "Customer",
 };
 
-export function RoleBadge({ role, className }: { role: Role; className?: string }) {
+export const RoleBadge = ({ role, className }: { role: Role; className?: string }) => {
   return <Badge className={cn(ROLE_STYLES[role], className)}>{ROLE_LABEL[role]}</Badge>;
-}
+};

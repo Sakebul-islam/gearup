@@ -10,11 +10,11 @@ import { formatCurrency, formatDate, truncateId } from "../../_lib/format";
 
 const PAGE_SIZE = 10;
 
-export async function RentalsTable({
+export const RentalsTable = async ({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | undefined>>;
-}) {
+}) => {
   const params = await searchParams;
   const page = Number(params.page) > 0 ? Number(params.page) : 1;
 
@@ -110,4 +110,4 @@ export async function RentalsTable({
       {result.meta && <PaginationControls meta={result.meta} />}
     </div>
   );
-}
+};

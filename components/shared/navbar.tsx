@@ -36,7 +36,7 @@ const NAV_LINKS = [
   { label: "Browse Gear", href: "/gear" },
 ];
 
-export function Navbar({ user }: { user: User | null }) {
+export const Navbar = ({ user }: { user: User | null }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -153,4 +153,4 @@ export function Navbar({ user }: { user: User | null }) {
       </div>
     </header>
   );
-}
+};

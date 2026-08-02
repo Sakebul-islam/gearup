@@ -6,7 +6,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { PackageIcon } from "@hugeicons/core-free-icons";
 import { cn } from "@/lib/utils";
 
-export function GearHeroImage({
+export const GearHeroImage = ({
   imageUrl,
   images,
   name,
@@ -14,7 +14,7 @@ export function GearHeroImage({
   imageUrl: string | null;
   images: string[];
   name: string;
-}) {
+}) => {
   const gallery = Array.from(new Set([imageUrl, ...images].filter((src): src is string => !!src)));
   const [active, setActive] = useState(0);
   const current = gallery[active];
@@ -58,4 +58,4 @@ export function GearHeroImage({
       )}
     </div>
   );
-}
+};

@@ -1,7 +1,5 @@
-// Plain (non-"use server") module so it can be imported both by the real
-// server actions and directly by component tests — a "use server" file may
-// only export async server actions, so this parsing/validation helper has
-// to live outside `_actions/gear.ts`.
+
+
 import { createValidator, type Issue } from "@/lib/validation";
 
 export type GearFormValues = {
@@ -18,8 +16,7 @@ export type GearFormValues = {
 
 const MAX_GALLERY_IMAGES = 8;
 
-/** One URL per line in the gallery textarea, mirroring the backend's own limit. */
-function parseGalleryImages(formData: FormData, fail: (path: string, message: string) => void): string[] {
+const parseGalleryImages = (formData: FormData, fail: (path: string, message: string) => void): string[] => {
   const raw = (formData.get("images") as string | null) ?? "";
   const urls = raw
     .split("\n")
@@ -41,10 +38,9 @@ function parseGalleryImages(formData: FormData, fail: (path: string, message: st
     }
   });
   return valid;
-}
+};
 
-/** Parses + validates the gear create/edit form, mirroring the backend's own rules exactly. */
-export function parseGearForm(formData: FormData): { values?: GearFormValues; issues: Issue[] } {
+export const parseGearForm = (formData: FormData): { values?: GearFormValues; issues: Issue[] } => {
   const v = createValidator();
   const name = v.requiredString(formData, "name", { min: 2, max: 255 });
   const description = v.requiredString(formData, "description", { min: 10, max: 5000 });
@@ -72,4 +68,4 @@ export function parseGearForm(formData: FormData): { values?: GearFormValues; is
       categoryId: categoryId!,
     },
   };
-}
+};

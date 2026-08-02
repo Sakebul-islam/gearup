@@ -7,14 +7,12 @@ import { Button } from "@/components/ui/button";
 import { useActionToast } from "@/lib/hooks/use-action-toast";
 import { createPaymentAction } from "@/app/dashboard/customer/_actions/payments";
 
-export function PayForm({ rentalOrderId }: { rentalOrderId: string }) {
+export const PayForm = ({ rentalOrderId }: { rentalOrderId: string }) => {
   const [state, formAction, pending] = useActionState(
     createPaymentAction.bind(null, rentalOrderId),
     null,
   );
 
-  // On success the action redirects server-side to Stripe Checkout, so this
-  // component only ever observes `state` resolving on the failure path.
   useActionToast(state);
 
   return (
@@ -25,4 +23,4 @@ export function PayForm({ rentalOrderId }: { rentalOrderId: string }) {
       </Button>
     </form>
   );
-}
+};

@@ -1,4 +1,4 @@
-// Mirrors backend/prisma/schema/*.prisma exactly (Assignment-4/backend).
+
 
 export type Role = "ADMIN" | "PROVIDER" | "CUSTOMER";
 export type UserStatus = "ACTIVE" | "SUSPENDED";
@@ -116,7 +116,6 @@ export type Review = {
   gearItem?: Pick<GearItem, "id" | "name">;
 };
 
-// Backend response envelope (src/utils/sendResponse.ts + globalErrorHandler.ts)
 export type ApiMeta = {
   page: number;
   limit: number;
@@ -146,11 +145,8 @@ export type ApiError = {
 
 export type ApiResponse<T> = ApiSuccess<T> | ApiError;
 
-// Shared shape every useActionState-driven form action resolves to.
 export type ActionState = ApiResponse<unknown> | null;
 
-// Client-safe (no "server-only" dependency) — import this instead of
-// lib/session.ts from any Client Component (e.g. Navbar).
 export const DASHBOARD_PATH_BY_ROLE: Record<Role, string> = {
   CUSTOMER: "/dashboard/customer",
   PROVIDER: "/dashboard/provider",

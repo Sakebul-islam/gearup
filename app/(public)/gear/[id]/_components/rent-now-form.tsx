@@ -14,7 +14,7 @@ import { createRentalAction } from "@/app/(public)/gear/_actions/rentals";
 import { DateRangePicker } from "./date-range-picker";
 import type { ActionState, BookedRange } from "@/lib/types";
 
-export function RentNowForm({
+export const RentNowForm = ({
   gearId,
   pricePerDay,
   stock,
@@ -24,7 +24,7 @@ export function RentNowForm({
   pricePerDay: number;
   stock: number;
   bookedRanges: BookedRange[];
-}) {
+}) => {
   const [state, formAction, pending] = useActionState<ActionState, FormData>(
     createRentalAction.bind(null, gearId),
     null,
@@ -116,4 +116,4 @@ export function RentNowForm({
       </Button>
     </form>
   );
-}
+};

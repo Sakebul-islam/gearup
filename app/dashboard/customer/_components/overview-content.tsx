@@ -14,7 +14,7 @@ import { getCurrentUser } from "@/lib/session";
 import type { Payment, RentalOrder } from "@/lib/types";
 import { formatCurrency, formatDate } from "../_lib/format";
 
-export async function OverviewContent() {
+export const OverviewContent = async () => {
   const [user, totalRes, returnedRes, cancelledRes, recentRes, paidPaymentsRes] = await Promise.all([
     getCurrentUser(),
     apiFetch<RentalOrder[]>("/api/rentals?limit=1", { cache: "no-store" }),
@@ -142,4 +142,4 @@ export async function OverviewContent() {
       </Card>
     </div>
   );
-}
+};

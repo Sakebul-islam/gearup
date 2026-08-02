@@ -1,6 +1,6 @@
 import { Skeleton } from "@/components/ui/skeleton";
 
-export function PaymentsListSkeleton() {
+export const PaymentsListSkeleton = () => {
   return (
     <div className="rounded-lg border border-border p-4">
       <div className="space-y-3">
@@ -16,4 +16,4 @@ export function PaymentsListSkeleton() {
       </div>
     </div>
   );
-}
+};

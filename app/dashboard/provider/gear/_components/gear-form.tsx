@@ -21,7 +21,7 @@ import { useActionToast } from "@/lib/hooks/use-action-toast";
 import type { ActionState, Category, GearItem } from "@/lib/types";
 import { createGearAction, updateGearAction } from "../../_actions/gear";
 
-function looksLikeImageUrl(value: string): boolean {
+const looksLikeImageUrl = (value: string): boolean => {
   if (!value.trim()) return false;
   try {
     const url = new URL(value);
@@ -29,21 +29,19 @@ function looksLikeImageUrl(value: string): boolean {
   } catch {
     return false;
   }
-}
+};
 
-export function GearForm({
+export const GearForm = ({
   categories,
   gear,
 }: {
   categories: Category[];
-  /** When provided, the form runs in edit mode against this gear item. */
+
   gear?: GearItem;
-}) {
+}) => {
   const action = gear ? updateGearAction.bind(null, gear.id) : createGearAction;
   const [state, formAction, pending] = useActionState<ActionState, FormData>(action, null);
 
-  // On a successful submit the server action redirects before ever resolving
-  // back to this component, so `state` only ever settles on the error path.
   useActionToast(state);
 
   const issues = state && !state.success ? state.errorDetails?.issues : undefined;
@@ -59,9 +57,6 @@ export function GearForm({
     .filter(looksLikeImageUrl);
 
   return (
-    // All validation feedback flows through the server action + FormFieldError
-    // (mirroring the backend's own rules), so native browser validation
-    // bubbles are turned off to avoid a second, inconsistent error UI.
     <form action={formAction} noValidate className="space-y-5">
       <div className="space-y-1.5">
         <Label htmlFor="name">Name</Label>
@@ -230,4 +225,4 @@ export function GearForm({
       </Button>
     </form>
   );
-}
+};

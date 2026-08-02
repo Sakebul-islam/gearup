@@ -17,11 +17,11 @@ const VALID_STATUSES: readonly string[] = [
   "CANCELLED",
 ];
 
-export async function OrdersTable({
+export const OrdersTable = async ({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | undefined>>;
-}) {
+}) => {
   const params = await searchParams;
   const status = params.status && VALID_STATUSES.includes(params.status) ? params.status : undefined;
   const page = Number(params.page) > 0 ? Number(params.page) : 1;
@@ -105,4 +105,4 @@ export async function OrdersTable({
       {result.meta && <PaginationControls meta={result.meta} />}
     </div>
   );
-}
+};

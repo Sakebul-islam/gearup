@@ -2,7 +2,7 @@ import { Navbar } from "@/components/shared/navbar";
 import { Footer } from "@/components/shared/footer";
 import { getCurrentUser } from "@/lib/session";
 
-export default async function PublicLayout({ children }: { children: React.ReactNode }) {
+const PublicLayout = async ({ children }: { children: React.ReactNode }) => {
   const user = await getCurrentUser();
 
   return (
@@ -12,4 +12,6 @@ export default async function PublicLayout({ children }: { children: React.React
       <Footer />
     </div>
   );
-}
+};
+
+export default PublicLayout;

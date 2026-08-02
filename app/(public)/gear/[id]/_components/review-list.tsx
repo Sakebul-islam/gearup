@@ -3,7 +3,7 @@ import { StarIcon } from "@hugeicons/core-free-icons";
 import { formatDate } from "@/lib/format";
 import type { Review } from "@/lib/types";
 
-function StarRow({ rating, size = 14 }: { rating: number; size?: number }) {
+const StarRow = ({ rating, size = 14 }: { rating: number; size?: number }) => {
   return (
     <div className="flex items-center gap-0.5" aria-label={`${rating.toFixed(1)} out of 5 stars`}>
       {Array.from({ length: 5 }).map((_, index) => (
@@ -16,15 +16,15 @@ function StarRow({ rating, size = 14 }: { rating: number; size?: number }) {
       ))}
     </div>
   );
-}
+};
 
-export function ReviewList({
+export const ReviewList = ({
   reviews,
   averageRating,
 }: {
   reviews: Review[];
   averageRating: number;
-}) {
+}) => {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-3">
@@ -61,4 +61,4 @@ export function ReviewList({
       )}
     </div>
   );
-}
+};

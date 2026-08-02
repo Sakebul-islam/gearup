@@ -28,7 +28,7 @@ const STATUS_LABEL: Record<RentalStatus, string> = {
   CANCELLED: "Cancelled",
 };
 
-export function RentalsStatusFilter() {
+export const RentalsStatusFilter = () => {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -56,4 +56,4 @@ export function RentalsStatusFilter() {
       </SelectContent>
     </Select>
   );
-}
+};

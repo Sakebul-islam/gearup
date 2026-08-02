@@ -1,4 +1,4 @@
-"use client"; // Error boundaries must be Client Components
+"use client";
 
 import { useEffect } from "react";
 import Link from "next/link";
@@ -6,13 +6,13 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { AlertCircleIcon } from "@hugeicons/core-free-icons";
 import { Button } from "@/components/ui/button";
 
-export default function GlobalError({
+const GlobalError = ({
   error,
   unstable_retry,
 }: {
   error: Error & { digest?: string };
   unstable_retry: () => void;
-}) {
+}) => {
   useEffect(() => {
     console.error(error);
   }, [error]);
@@ -38,4 +38,6 @@ export default function GlobalError({
       </div>
     </div>
   );
-}
+};
+
+export default GlobalError;
