@@ -5,8 +5,9 @@ server-side only (Server Components and Server Actions via `lib/api.ts`'s `apiFe
 browser never talks to the backend directly, so the backend's CORS config never needed to change
 for this frontend to work.
 
-Backend: [`Assignment-4/backend`](../backend) (Express + Prisma + Stripe). Base URL configured via
-`BACKEND_API_URL` in `.env.local`.
+Backend: [`gearup-backend`](https://github.com/Sakebul-islam/gearup-backend) (Express + Prisma +
+Stripe), live at `https://gearup-backend-app.vercel.app`. Base URL configured via `BACKEND_API_URL`
+in `.env.local`.
 
 ## Auth
 
@@ -20,15 +21,21 @@ Backend: [`Assignment-4/backend`](../backend) (Express + Prisma + Stripe). Base 
 
 | Endpoint | Frontend usage |
 |---|---|
-| `GET /api/categories` | `app/(public)/gear/_components/gear-filters.tsx` (category filter options); `app/dashboard/provider/gear/_components/gear-form.tsx` (create/edit gear category select) |
-| `GET /api/gear` | `app/(public)/_components/featured-gear.tsx` (`/`, `limit=6&sortBy=createdAt`); `app/(public)/gear/_components/gear-grid.tsx` (`/gear`, full search/filter/sort/pagination) |
-| `GET /api/gear/:id` | `app/(public)/gear/[id]/page.tsx` (`/gear/[id]`, details + reviews + averageRating); `app/dashboard/provider/gear/[id]/edit/page.tsx` (reads the gear item to pre-fill the edit form — no dedicated provider "get one" endpoint exists, this public one works fine for an owner reading their own item) |
+| `GET /api/categories` | `app/(public)/gear/_components/gear-filters.tsx` (category filter options); `app/(public)/_components/hero-showcase.tsx` (home page category list); `app/dashboard/provider/gear/_components/gear-form.tsx` (create/edit gear category select) |
+| `GET /api/gear` | `app/(public)/_components/featured-gear.tsx` (`/`, `limit=6&sortBy=createdAt`); `app/(public)/gear/_components/gear-grid.tsx` (`/gear`, full search/filter/sort/pagination — `searchTerm`, `categoryId`, `providerId`, `brand`, `minPrice`, `maxPrice`, `availability`); `app/(public)/gear/_components/gear-filters.tsx` (also fetches a page of gear to derive the live Brand/Provider dropdown options — see note below) |
+| `GET /api/gear/:id` | `app/(public)/gear/[id]/page.tsx` (`/gear/[id]`, details + `images` gallery + reviews + `averageRating` + `bookedRanges`); `app/dashboard/provider/gear/[id]/edit/page.tsx` (reads the gear item to pre-fill the edit form — no dedicated provider "get one" endpoint exists, this public one works fine for an owner reading their own item) |
+
+> **`providerId` filter and derived dropdowns**: the backend has no "distinct brands" or "distinct
+> providers" endpoint, so both dropdowns on `/gear` are derived live from a `GET /api/gear?limit=100`
+> call (`gear-filters.tsx`) rather than hardcoded — a newly-listed brand or provider shows up as soon
+> as it exists within that page. Selecting either one then filters via the real `brand`/`providerId`
+> query params on the actual `GET /api/gear` request.
 
 ## Rentals (customer)
 
 | Endpoint | Frontend usage |
 |---|---|
-| `POST /api/rentals` | `app/(public)/gear/_actions/rentals.ts` → `createRentalAction`, called from the "Rent Now" form on `/gear/[id]` |
+| `POST /api/rentals` | `app/(public)/gear/_actions/rentals.ts` → `createRentalAction`, called from the "Rent Now" form on `/gear/[id]` (date range picker disables past dates and any date that would exceed remaining stock, using the `bookedRanges` returned by `GET /api/gear/:id`) |
 | `GET /api/rentals` | `app/dashboard/customer/_components/overview-content.tsx` (`/dashboard/customer`, counts + recent orders); `app/dashboard/customer/orders/_components/orders-list.tsx` (`/dashboard/customer/orders`, paginated + status filter) |
 | `GET /api/rentals/:id` | `app/dashboard/customer/orders/[id]/page.tsx` (`/dashboard/customer/orders/[id]`) |
 
@@ -56,19 +63,12 @@ exactly those paths.
 
 | Endpoint | Frontend usage |
 |---|---|
-| `POST /api/provider/gear` | `app/dashboard/provider/_actions/gear.ts` → `createGearAction`, called from `/dashboard/provider/gear/new` |
+| `GET /api/provider/gear` | `app/dashboard/provider/_lib/gear.ts` → `getMyGear()`, called from `/dashboard/provider/gear` (inventory list, paginated) and `/dashboard/provider` (overview "Gear Listed" stat) |
+| `POST /api/provider/gear` | `app/dashboard/provider/_actions/gear.ts` → `createGearAction`, called from `/dashboard/provider/gear/new` (supports `imageUrl` + a multi-line `images` gallery textarea, up to 8 URLs) |
 | `PUT /api/provider/gear/:id` | `app/dashboard/provider/_actions/gear.ts` → `updateGearAction`, called from `/dashboard/provider/gear/[id]/edit` |
 | `DELETE /api/provider/gear/:id` | `app/dashboard/provider/_actions/gear.ts` → `deleteGearAction`, called from the delete confirmation dialog on the gear list and edit page |
-| `GET /api/provider/orders` | `app/dashboard/provider/_components/overview-content.tsx` (`/dashboard/provider`, stats); `app/dashboard/provider/orders/_components/orders-table.tsx` (`/dashboard/provider/orders`); `app/dashboard/provider/_lib/gear.ts` — **also used as a workaround to build the provider's own gear inventory list** (see note below) |
-| `PATCH /api/provider/orders/:id` | `app/dashboard/provider/_actions/orders.ts` → `updateOrderStatusAction`, called from the status-transition buttons on `/dashboard/provider/orders` |
-
-> **Known gap, by design, not a bug**: the backend does not currently expose `GET /api/provider/gear`
-> (list a provider's own gear). `/dashboard/provider/gear` works around this by deriving a
-> de-duplicated gear list from `GET /api/provider/orders`' `items[].gearItem` — gear that has never
-> been ordered won't appear in that list yet, even though creating/editing/deleting it works fine
-> via the real endpoints above. Adding the missing endpoint requires a backend change, which was
-> intentionally not made without separate explicit approval (see project notes) — this is the
-> documented, temporary workaround referenced in `app/dashboard/provider/_lib/gear.ts`.
+| `GET /api/provider/orders` | `app/dashboard/provider/_components/overview-content.tsx` (`/dashboard/provider`, stats); `app/dashboard/provider/orders/_components/orders-table.tsx` (`/dashboard/provider/orders`) |
+| `PATCH /api/provider/orders/:id` | `app/dashboard/provider/_actions/orders.ts` → `updateOrderStatusAction`, called from the status-transition buttons on `/dashboard/provider/orders` (only the buttons valid for the order's current status are shown) |
 
 ## Admin
 

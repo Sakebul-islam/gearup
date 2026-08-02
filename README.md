@@ -41,9 +41,10 @@ cp .env.example .env.local   # already points at the live backend by default
 npm run dev
 ```
 
-Open http://localhost:3000. To run against a local backend instead, edit `BACKEND_API_URL` in
-`.env.local` to `http://localhost:5000` and make sure `Assignment-4/backend` is running
-(`npm run dev` there).
+Open http://localhost:3000. To run against a local backend instead, clone
+[`gearup-backend`](https://github.com/Sakebul-islam/gearup-backend), run it locally
+(`npm run dev`, default port 5000), and edit `BACKEND_API_URL` in `.env.local` to
+`http://localhost:5000`.
 
 ```bash
 npm run typecheck   # tsc --noEmit
@@ -84,9 +85,10 @@ Each feature folder follows `page.tsx` (Server Component, data fetching) → `_c
 
 - All backend calls happen server-side (Server Components/Actions) — the browser never calls the
   backend directly, which is also why the backend's CORS config never needed to change.
-- The provider gear inventory list (`/dashboard/provider/gear`) works around a backend gap (no
-  `GET /api/provider/gear` list endpoint yet) by deriving the list from incoming orders — see
-  `API_INTEGRATION.md` for details. Gear that has never been ordered won't appear there yet.
+- Gear items support a primary `imageUrl` plus an optional multi-photo `images` gallery, rendered
+  as a clickable thumbnail strip on `/gear/[id]`.
+- The rent-now date picker on `/gear/[id]` disables past dates and any date where the requested
+  quantity would exceed remaining stock, based on the gear item's active (non-cancelled) bookings.
 - Border radius is a single design token (`--radius: 0.1875rem` in `app/globals.css`) — every
   shadcn component derives its rounding from it.
 
