@@ -1,10 +1,13 @@
 # GearUp Frontend
 
 **"Rent Sports & Outdoor Gear Instantly"** — Next.js frontend for the GearUp rental marketplace
-(Assignment 5). Consumes the API in [`../backend`](../backend).
+(Assignment 5). Consumes the live API at
+[gearup-backend-app.vercel.app](https://gearup-backend-app.vercel.app)
+([source](https://github.com/Sakebul-islam/gearup-backend)).
 
 | | |
 |---|---|
+| **Live Frontend** | https://assignment-gearup-frontend.vercel.app |
 | **Live Backend API** | https://gearup-backend-app.vercel.app |
 | **API Integration Map** | [`API_INTEGRATION.md`](./API_INTEGRATION.md) |
 
