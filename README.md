@@ -8,6 +8,7 @@
 |---|---|
 | **Live Frontend** | https://assignment-gearup-frontend.vercel.app |
 | **Live Backend API** | https://gearup-backend-app.vercel.app |
+| **Backend Repository** | https://github.com/Sakebul-islam/gearup-backend |
 | **API Integration Map** | [`API_INTEGRATION.md`](./API_INTEGRATION.md) |
 
 ## Admin Credentials
